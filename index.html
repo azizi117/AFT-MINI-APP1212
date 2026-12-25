@@ -5,106 +5,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b12">
-<title>HAZARA ها | Social Network</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<title>HAZARA ها</title>
 <style>
-:root{
-  --bg:#090b12;--panel:#131722;--panel2:#1b2130;
-  --gold:#e8bd65;--text:#f6f4ef;--muted:#9ca3b2;
-  --line:#292f3d;--red:#ff5470;
-}
+:root{--bg:#090b12;--panel:#141925;--panel2:#202738;--gold:#e8bd65;--white:#f5f5f5;--muted:#9ca3b2;--line:#303747;--red:#ff526d}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,Tahoma,sans-serif;padding-bottom:85px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif;padding-bottom:80px}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-.topbar{height:65px;position:sticky;top:0;z-index:10;
-background:#090b12ed;backdrop-filter:blur(18px);
-border-bottom:1px solid var(--line);display:flex;
-align-items:center;justify-content:space-between;padding:0 17px}
-.logo{font-size:24px;font-weight:900;color:var(--gold)}
+.top{height:65px;background:#10141eee;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
 .logo span{color:white}
-.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;
-background:var(--panel2);border:1px solid var(--gold)}
-.container{max-width:760px;margin:auto;padding:15px}
-.card{background:var(--panel);border:1px solid var(--line);
-border-radius:18px;padding:15px;margin-bottom:14px}
+.avatar{width:43px;height:43px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--panel2)}
+.container{max-width:700px;margin:auto;padding:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
 h2{font-size:19px;margin:5px 0 15px}
 h3{font-size:15px;margin:0}
+p{line-height:1.7}
 .muted{color:var(--muted);font-size:12px}
 .gold{color:var(--gold)}
-.btn{border:0;border-radius:12px;padding:11px 15px;
-background:var(--gold);color:#17120a;font-weight:bold}
-.btn2{border:1px solid var(--line);border-radius:12px;
-padding:10px 13px;background:var(--panel2);color:white}
-.btn:disabled{opacity:.5}
-input,textarea{width:100%;background:#0c1019;color:white;
-border:1px solid var(--line);border-radius:12px;
-padding:13px;outline:none;margin:7px 0}
-textarea{resize:vertical;min-height:75px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;
-background:#10141eee;backdrop-filter:blur(18px);
-border-top:1px solid var(--line);display:flex;
-justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
-.nav button{border:0;background:none;color:var(--muted);
-font-size:11px;display:flex;flex-direction:column;gap:5px;align-items:center}
-.nav button b{font-size:21px}
+.btn{background:linear-gradient(120deg,#f2d58c,#c99b42);color:#17120a;border:0;border-radius:12px;padding:12px 17px;font-weight:bold}
+.btn2{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:11px;padding:10px 13px}
+input,textarea{background:#0c111b;border:1px solid var(--line);color:white;padding:13px;border-radius:12px;width:100%;margin:7px 0;outline:none}
+textarea{min-height:80px;resize:vertical}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#10141eef;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom))}
+.nav button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav button b{font-size:22px}
 .nav button.active{color:var(--gold)}
-.stories{display:flex;gap:13px;overflow-x:auto;padding:7px 0 15px}
-.story{min-width:65px;text-align:center;font-size:11px;cursor:pointer}
-.story img{width:58px;height:58px;border-radius:50%;object-fit:cover;
-padding:2px;border:2px solid var(--gold)}
-.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.post-head img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.post-media{width:100%;max-height:520px;object-fit:contain;
-border-radius:13px;background:#080a10}
-.post-actions{display:flex;gap:17px;margin-top:12px}
-.post-actions button{background:none;border:0;color:white;font-size:20px}
-.post-actions button.liked{color:var(--red)}
 .page{display:none}.page.active{display:block}
-.login{max-width:420px;margin:12vh auto;padding:25px;text-align:center}
-.login .logo{font-size:36px;margin-bottom:10px}
+.hidden{display:none!important}
+.row{display:flex;align-items:center;gap:10px}
+.spread{justify-content:space-between}
+.stories{display:flex;gap:13px;overflow:auto;padding:10px 0 16px}
+.story{min-width:65px;text-align:center;font-size:11px;cursor:pointer}
+.story img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);padding:2px}
+.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.posthead img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.media{width:100%;max-height:500px;object-fit:contain;border-radius:12px;background:#080a10}
+.actions{display:flex;gap:17px;margin-top:12px}
+.actions button{background:none;border:0;color:white;font-size:21px}
+.actions .liked{color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .grid img,.grid video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.profile-head{text-align:center}
-.profile-head .avatar{width:85px;height:85px}
-.stats{display:flex;justify-content:center;gap:28px;margin:20px}
-.stats strong{display:block;font-size:19px}
-.row{display:flex;align-items:center;gap:10px}
-.row>*{min-width:0}
-.spread{justify-content:space-between}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#000b;z-index:50;
-display:none;align-items:center;justify-content:center;padding:15px}
+.login{max-width:420px;margin:12vh auto;text-align:center;padding:25px}
+.login .logo{font-size:38px}
+.modal{position:fixed;inset:0;background:#000c;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
-.modal-box{background:var(--panel);border:1px solid var(--line);
-border-radius:18px;padding:18px;width:100%;max-width:450px;max-height:85vh;overflow:auto}
-.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
-.notice{padding:12px;border-radius:12px;background:var(--panel2);margin:8px 0}
-@media(min-width:700px){.container{padding-top:22px}}
+.modalbox{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:18px;width:100%;max-width:440px;max-height:85vh;overflow:auto}
+.notice{background:var(--panel2);padding:12px;border-radius:12px;margin:8px 0}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 </style>
 </head>
-
 <body>
 
-<header class="topbar">
-  <div class="logo">HAZARA <span>ها</span></div>
-  <div class="row">
-    <button class="btn2" onclick="showPage('notifications')">🔔</button>
-    <img id="topAvatar" class="avatar" src="https://placehold.co/80">
-  </div>
+<header class="top">
+ <div class="logo">HAZARA <span>ها</span></div>
+ <div class="row">
+  <button class="btn2" onclick="page('notifications')">🔔</button>
+  <img id="topAvatar" class="avatar" src="https://placehold.co/100">
+ </div>
 </header>
 
-<div id="loginScreen" class="login">
-  <div class="logo">HAZARA ها</div>
-  <h2>به جامعه HAZARA خوش آمدی</h2>
-  <p class="muted">با دوستانت ارتباط برقرار کن، پست بگذار و کشف کن.</p>
-  <button class="btn" style="width:100%;margin-top:20px" onclick="loginGoogle()">
-    ورود با Google
-  </button>
-  <p id="loginMessage" class="muted"></p>
+<div id="login" class="login">
+ <div class="logo">HAZARA ها</div>
+ <h2>به خانواده HAZARA خوش آمدی</h2>
+ <p class="muted">شبکه اجتماعی دوستان و ارتباطات</p>
+ <div class="card">
+  <img src="https://placehold.co/100x100/202738/e8bd65?text=H" class="avatar">
+  <p>برای ورود به محیط برنامه آماده‌ای؟</p>
+  <button class="btn" style="width:100%" onclick="enter()">ورود به HAZARA</button>
+ </div>
+ <p class="muted">نسخه آزمایشی بدون نیاز به ثبت‌نام</p>
 </div>
 
 <main id="app" class="hidden">
@@ -113,51 +83,50 @@ border-radius:18px;padding:18px;width:100%;max-width:450px;max-height:85vh;overf
  <div class="container">
   <div class="row spread">
    <h2>استوری‌ها</h2>
-   <button class="btn2" onclick="openModal('storyModal')">＋ استوری</button>
+   <button class="btn2" onclick="modal('storyModal')">＋ استوری</button>
   </div>
   <div id="stories" class="stories"></div>
+
   <div class="card">
-   <h2>چه چیزی در ذهنته؟</h2>
-   <textarea id="postText" placeholder="یک چیزی با دوستانت به اشتراک بگذار..."></textarea>
-   <input id="postFile" type="file" accept="image/*,video/*">
-   <button class="btn" onclick="createPost()">＋ انتشار پست</button>
+   <h2>ایجاد پست جدید</h2>
+   <textarea id="postText" placeholder="چه چیزی در ذهنته؟"></textarea>
+   <input type="file" id="postFile" accept="image/*,video/*">
+   <button class="btn" onclick="addPost()">انتشار پست</button>
   </div>
-  <div class="row spread">
-   <h2>جدیدترین پست‌ها</h2>
-   <button class="btn2" onclick="loadFeed()">↻ تازه‌سازی</button>
-  </div>
+  <h2>آخرین پست‌ها</h2>
   <div id="feed"></div>
  </div>
 </section>
 
 <section id="explore" class="page">
  <div class="container">
-  <h2>اکسپلور HAZARA</h2>
-  <input id="userSearch" placeholder="جست‌وجوی کاربران..." oninput="searchUsers()">
-  <div id="userResults"></div>
+  <h2>اکسپلور</h2>
+  <input id="search" placeholder="جست‌وجوی کاربران..." oninput="searchUsers()">
+  <div id="users"></div>
   <div class="card">
    <h2>اکسپلور YouTube ▶</h2>
-   <input id="youtubeSearch" placeholder="جست‌وجوی ویدئو...">
-   <button class="btn" onclick="searchYoutube()">جست‌وجو</button>
-   <div id="youtubeResults" style="margin-top:15px"></div>
+   <input id="ytQuery" placeholder="نام ویدئو را بنویس...">
+   <button class="btn" onclick="youtubeSearch()">جست‌وجو</button>
+   <div id="ytResults"></div>
+   <p class="muted">برای جست‌وجوی واقعی YouTube باید API Key داشته باشی.</p>
   </div>
+  <h2>پست‌های محبوب</h2>
   <div id="explorePosts"></div>
  </div>
 </section>
 
 <section id="messages" class="page">
  <div class="container">
-  <h2>پیام‌های خصوصی</h2>
-  <p class="muted">برای شروع گفتگو، ابتدا کاربر را در اکسپلور پیدا کن.</p>
+  <h2>پیام‌ها</h2>
   <div id="chatList"></div>
-  <div id="chatWindow" class="card hidden">
+  <div id="chatBox" class="card hidden">
    <div class="row spread">
-    <h3 id="chatTitle">گفتگو</h3>
+    <h3 id="chatName"></h3>
     <button class="btn2" onclick="closeChat()">بستن</button>
    </div>
-   <div id="chatMessages" style="height:350px;overflow:auto;margin:12px 0"></div>
+   <div id="chatMessages" style="height:300px;overflow:auto;margin:12px 0"></div>
    <div class="row">
-    <input id="messageInput" placeholder="پیام بنویس...">
+    <input id="messageText" placeholder="پیام بنویس...">
     <button class="btn" onclick="sendMessage()">ارسال</button>
    </div>
   </div>
@@ -166,14 +135,14 @@ border-radius:18px;padding:18px;width:100%;max-width:450px;max-height:85vh;overf
 
 <section id="profile" class="page">
  <div class="container">
-  <div class="card profile-head">
-   <img id="profileAvatar" class="avatar" src="https://placehold.co/100">
-   <h2 id="profileName">پروفایل من</h2>
+  <div class="card" style="text-align:center">
+   <img id="profileAvatar" class="avatar" style="width:90px;height:90px">
+   <h2 id="profileName"></h2>
    <p id="profileBio" class="muted"></p>
-   <div class="stats">
-    <div><strong id="postCount">0</strong><span class="muted">پست</span></div>
-    <div><strong id="followerCount">0</strong><span class="muted">دنبال‌کننده</span></div>
-    <div><strong id="followingCount">0</strong><span class="muted">دنبال‌شونده</span></div>
+   <div class="row" style="justify-content:center;gap:30px">
+    <div><h2 id="myCount">0</h2><span class="muted">پست</span></div>
+    <div><h2 id="followers">0</h2><span class="muted">دنبال‌کننده</span></div>
+    <div><h2 id="following">0</h2><span class="muted">دنبال‌شونده</span></div>
    </div>
    <button class="btn2" onclick="editProfile()">ویرایش پروفایل</button>
    <button class="btn2" onclick="logout()">خروج</button>
@@ -186,448 +155,307 @@ border-radius:18px;padding:18px;width:100%;max-width:450px;max-height:85vh;overf
 <section id="notifications" class="page">
  <div class="container">
   <h2>اعلان‌ها</h2>
-  <div class="card">
-   <p>🔔 اعلان‌های فعالیت حساب در این قسمت نمایش داده می‌شوند.</p>
-   <p class="muted">در نسخه فعلی اعلان‌های فالو و پیام در صفحات مربوطه قابل مشاهده‌اند.</p>
-  </div>
+  <div id="noticeList"></div>
  </div>
 </section>
 
 </main>
 
-<nav class="nav hidden" id="bottomNav">
- <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>خانه</button>
- <button data-page="explore" onclick="showPage('explore')"><b>⌕</b>اکسپلور</button>
- <button data-page="messages" onclick="showPage('messages')"><b>✉</b>پیام‌ها</button>
- <button data-page="profile" onclick="showPage('profile')"><b>◉</b>پروفایل</button>
+<nav id="nav" class="nav hidden">
+ <button class="active" data-p="home" onclick="page('home')"><b>⌂</b>خانه</button>
+ <button data-p="explore" onclick="page('explore')"><b>⌕</b>اکسپلور</button>
+ <button data-p="messages" onclick="page('messages')"><b>✉</b>پیام‌ها</button>
+ <button data-p="profile" onclick="page('profile')"><b>◉</b>پروفایل</button>
 </nav>
 
 <div class="modal" id="storyModal">
- <div class="modal-box">
-  <h2>انتشار استوری</h2>
-  <input id="storyFile" type="file" accept="image/*,video/*">
-  <button class="btn" onclick="createStory()">انتشار</button>
-  <button class="btn2" onclick="closeModals()">انصراف</button>
+ <div class="modalbox">
+  <h2>استوری جدید</h2>
+  <input type="file" id="storyFile" accept="image/*,video/*">
+  <button class="btn" onclick="addStory()">انتشار استوری</button>
+  <button class="btn2" onclick="closeModals()">بستن</button>
  </div>
 </div>
 
 <div class="modal" id="editModal">
- <div class="modal-box">
+ <div class="modalbox">
   <h2>ویرایش پروفایل</h2>
-  <input id="editName" placeholder="نام نمایشی">
+  <input id="editName" placeholder="نام">
   <textarea id="editBio" placeholder="درباره من"></textarea>
-  <input id="editAvatar" type="file" accept="image/*">
-  <button class="btn" onclick="saveProfile()">ذخیره تغییرات</button>
-  <button class="btn2" onclick="closeModals()">انصراف</button>
+  <input type="file" id="editPhoto" accept="image/*">
+  <button class="btn" onclick="saveProfile()">ذخیره</button>
+  <button class="btn2" onclick="closeModals()">بستن</button>
  </div>
 </div>
 
-<div class="modal" id="storyView">
- <div class="modal-box">
-  <div id="storyContent"></div>
+<div class="modal" id="viewModal">
+ <div class="modalbox">
+  <div id="viewContent"></div>
   <button class="btn2" onclick="closeModals()">بستن</button>
  </div>
 </div>
 
 <script>
-// ============================================
-// HAZARA CONFIGURATION
-// اطلاعات Supabase را اینجا قرار بده
-// ============================================
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-const YOUTUBE_API_KEY = "YOUR_YOUTUBE_API_KEY";
-
-const configured =
- !SUPABASE_URL.includes("YOUR_") &&
- !SUPABASE_ANON_KEY.includes("YOUR_");
-
-let db=null,user=null,profile=null,currentChat=null;
-let realtimeChannel=null;
-
 const $=id=>document.getElementById(id);
-const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-const avatarFor=p=>p?.avatar_url||"https://placehold.co/100x100/171d2b/e8bd65?text=H";
-const notify=msg=>alert(msg);
+const KEY="hazara_demo_v1";
 
-function openModal(id){$(id).classList.add("show")}
-function closeModals(){document.querySelectorAll(".modal").forEach(x=>x.classList.remove("show"))}
+let current={
+ id:"demo",
+ name:"کاربر HAZARA",
+ username:"hazara_user",
+ bio:"به خانواده HAZARA خوش آمدم",
+ avatar:"https://placehold.co/100x100/202738/e8bd65?text=H"
+};
 
-function showPage(page){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- $(page).classList.add("active");
- document.querySelectorAll(".nav button").forEach(x=>{
-  x.classList.toggle("active",x.dataset.page===page);
- });
- if(page==="home")loadFeed();
- if(page==="explore")loadExplore();
- if(page==="profile")loadProfile();
- if(page==="messages")loadChatList();
+let state={posts:[],stories:[],follows:[],messages:[],notifications:[],comments:{}};
+let chat=null;
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state))}
+ catch(e){alert("حافظه مرورگر پر شده است. تصاویر بزرگ‌تری ذخیره نکن.")}
 }
-
-async function loginGoogle(){
- if(!configured){notify("ابتدا آدرس و کلید Supabase را در ابتدای کد وارد کن.");return}
- const {error}=await db.auth.signInWithOAuth({
-  provider:"google",
-  options:{redirectTo:location.origin+location.pathname}
- });
- if(error)notify(error.message);
-}
-
-async function logout(){
- if(db)await db.auth.signOut();
- location.reload();
-}
-
-async function start(){
- if(!configured){
-  $("loginMessage").textContent="برای فعال‌سازی ورود، اطلاعات Supabase را در کد وارد کن.";
-  return;
- }
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const {data:{session}}=await db.auth.getSession();
- if(session)await signedIn(session.user);
- db.auth.onAuthStateChange(async(event,session)=>{
-  if(event==="SIGNED_IN"&&session)await signedIn(session.user);
-  if(event==="SIGNED_OUT")location.reload();
- });
-}
-
-async function signedIn(u){
- user=u;
- $("loginScreen").classList.add("hidden");
- $("app").classList.remove("hidden");
- $("bottomNav").classList.remove("hidden");
- await ensureProfile();
- await loadProfile();
- await loadFeed();
- await loadStories();
- await loadExplore();
- await loadChatList();
- setupRealtime();
-}
-
-async function ensureProfile(){
- const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
- if(error){notify("خطای دریافت پروفایل: "+error.message);return}
- if(data){profile=data;return}
- const p={
-  id:user.id,
-  username:(user.email||"user").split("@")[0]+"_"+user.id.slice(0,5),
-  full_name:user.user_metadata?.full_name||user.email?.split("@")[0]||"کاربر",
-  avatar_url:user.user_metadata?.avatar_url||"",
-  bio:""
- };
- const result=await db.from("profiles").insert(p).select().single();
- if(result.error)notify(result.error.message);
- else profile=result.data;
-}
-
-async function loadProfile(){
- const {data}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
- if(data)profile=data;
- $("topAvatar").src=avatarFor(profile);
- $("profileAvatar").src=avatarFor(profile);
- $("profileName").textContent=profile?.full_name||"کاربر";
- $("profileBio").textContent=profile?.bio||"هنوز توضیحی نوشته نشده";
- const [posts,followers,following]=await Promise.all([
-  db.from("posts").select("id",{count:"exact",head:true}).eq("user_id",user.id),
-  db.from("follows").select("id",{count:"exact",head:true}).eq("following_id",user.id),
-  db.from("follows").select("id",{count:"exact",head:true}).eq("follower_id",user.id)
- ]);
- $("postCount").textContent=posts.count||0;
- $("followerCount").textContent=followers.count||0;
- $("followingCount").textContent=following.count||0;
- const {data:mine}=await db.from("posts").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
- $("myPosts").innerHTML=(mine||[]).map(p=>p.media_url?
-  `<div>${p.media_type==="video"?`<video src="${escapeHTML(p.media_url)}"></video>`:`<img src="${escapeHTML(p.media_url)}">`}</div>`:"").join("");
-}
-
-async function editProfile(){
- $("editName").value=profile?.full_name||"";
- $("editBio").value=profile?.bio||"";
- openModal("editModal");
-}
-
-async function saveProfile(){
- let avatar=profile?.avatar_url||"";
- const file=$("editAvatar").files[0];
- if(file){
-  const path=`avatars/${user.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
-  const {error}=await db.storage.from("social-media").upload(path,file,{upsert:true});
-  if(error){notify(error.message);return}
-  avatar=db.storage.from("social-media").getPublicUrl(path).data.publicUrl;
- }
- const {error}=await db.from("profiles").update({
-  full_name:$("editName").value.trim(),
-  bio:$("editBio").value.trim(),
-  avatar_url:avatar
- }).eq("id",user.id);
- if(error){notify(error.message);return}
- closeModals();await loadProfile();notify("پروفایل ذخیره شد.");
-}
-
-async function uploadMedia(file,folder){
- const path=`${folder}/${user.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
- const {error}=await db.storage.from("social-media").upload(path,file);
- if(error)throw error;
- return db.storage.from("social-media").getPublicUrl(path).data.publicUrl;
-}
-
-async function createPost(){
- const text=$("postText").value.trim();
- const file=$("postFile").files[0];
- if(!text&&!file){notify("متن یا فایل انتخاب کن.");return}
+function load(){
  try{
-  let url=null,type=null;
-  if(file){if(file.size>30*1024*1024){notify("حداکثر حجم فایل ۳۰ مگابایت است.");return}
-   url=await uploadMedia(file,"posts");type=file.type.startsWith("video")?"video":"image";
-  }
-  const {error}=await db.from("posts").insert({
-   user_id:user.id,content:text,media_url:url,media_type:type
-  });
-  if(error)throw error;
-  $("postText").value="";$("postFile").value="";
-  await loadFeed();await loadProfile();notify("پست منتشر شد.");
- }catch(e){notify(e.message)}
+  let d=JSON.parse(localStorage.getItem(KEY)||"{}");
+  state={...state,...d};
+ }catch(e){}
 }
-
-async function loadFeed(){
- const {data,error}=await db.from("posts")
- .select("*,profiles(id,full_name,username,avatar_url)")
- .order("created_at",{ascending:false}).limit(40);
- if(error){$("feed").innerHTML=`<p class="muted">${escapeHTML(error.message)}</p>`;return}
- const ids=(data||[]).map(p=>p.id);
- let liked=new Set();
- if(ids.length){
-  const {data:l}=await db.from("likes").select("post_id").eq("user_id",user.id).in("post_id",ids);
-  (l||[]).forEach(x=>liked.add(x.post_id));
+function enter(){
+ load();
+ $("login").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("nav").classList.remove("hidden");
+ renderAll();
+}
+function logout(){
+ if(confirm("از برنامه خارج شوی؟")){
+  $("app").classList.add("hidden");
+  $("nav").classList.add("hidden");
+  $("login").classList.remove("hidden");
  }
- $("feed").innerHTML=(data||[]).map(p=>postHTML(p,liked.has(p.id))).join("");
 }
-
-function postHTML(p,liked=false){
- const person=p.profiles||{};
- const media=p.media_url?(p.media_type==="video"?
- `<video class="post-media" controls src="${escapeHTML(p.media_url)}"></video>`:
- `<img class="post-media" src="${escapeHTML(p.media_url)}">`):"";
+function page(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.p===id));
+ if(id==="home")renderFeed();
+ if(id==="profile")renderProfile();
+ if(id==="explore")renderExplore();
+ if(id==="messages")renderChats();
+ if(id==="notifications")renderNotices();
+}
+function modal(id){$(id).classList.add("show")}
+function closeModals(){document.querySelectorAll(".modal").forEach(x=>x.classList.remove("show"))}
+function esc(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fileData(file){
+ return new Promise((resolve,reject)=>{
+  if(!file){resolve("");return}
+  if(file.size>2*1024*1024){reject(Error("برای نسخه آزمایشی حجم فایل باید کمتر از ۲ مگابایت باشد."));return}
+  let r=new FileReader();
+  r.onload=()=>resolve(r.result);
+  r.onerror=reject;
+  r.readAsDataURL(file);
+ });
+}
+function notify(text){
+ state.notifications.unshift({text,date:Date.now()});
+ state.notifications=state.notifications.slice(0,40);
+ save();
+}
+async function addPost(){
+ let text=$("postText").value.trim();
+ let file=$("postFile").files[0];
+ if(!text&&!file){alert("متن یا عکس انتخاب کن.");return}
+ try{
+  let media=await fileData(file);
+  state.posts.unshift({
+   id:Date.now().toString(),
+   user:"demo",name:current.name,avatar:current.avatar,
+   text,media,video:file?.type.startsWith("video")||false,
+   likes:[],date:Date.now()
+  });
+  save();
+  $("postText").value="";
+  $("postFile").value="";
+  renderFeed();renderProfile();
+ }catch(e){alert(e.message)}
+}
+function renderFeed(){
+ $("feed").innerHTML=state.posts.map(postHTML).join("")||"<p class='muted'>هنوز پستی منتشر نشده است.</p>";
+}
+function postHTML(p){
+ let liked=p.likes.includes("demo");
+ let media=p.media?(p.video?
+ `<video controls class="media" src="${p.media}"></video>`:
+ `<img class="media" src="${p.media}">`):"";
+ let comments=state.comments[p.id]||[];
  return `<article class="card">
-  <div class="post-head">
-   <img src="${escapeHTML(avatarFor(person))}">
-   <div><h3>${escapeHTML(person.full_name||"کاربر")}</h3>
-   <span class="muted">@${escapeHTML(person.username||"user")} · ${new Date(p.created_at).toLocaleDateString()}</span></div>
-  </div>
-  ${p.content?`<p>${escapeHTML(p.content)}</p>`:""}
-  ${media}
-  <div class="post-actions">
-   <button class="${liked?"liked":""}" onclick="toggleLike('${p.id}',${liked})">♥</button>
-   <button onclick="showComments('${p.id}')">💬</button>
-   <button onclick="sharePost('${p.id}')">↗</button>
-   ${p.user_id!==user.id?`<button onclick="openChat('${p.user_id}','${escapeHTML(person.full_name||"کاربر")}')">✉</button>`:""}
-  </div>
-  <div id="comments-${p.id}"></div>
+ <div class="posthead"><img src="${p.avatar}"><div><b>${esc(p.name)}</b><div class="muted">${new Date(p.date).toLocaleString("fa")}</div></div></div>
+ ${p.text?`<p>${esc(p.text)}</p>`:""}
+ ${media}
+ <div class="actions">
+ <button class="${liked?"liked":""}" onclick="likePost('${p.id}')">♥ ${p.likes.length}</button>
+ <button onclick="commentPost('${p.id}')">💬 ${comments.length}</button>
+ <button onclick="sharePost('${p.id}')">↗</button>
+ </div>
+ <div id="comments-${p.id}"></div>
  </article>`;
 }
-
-async function toggleLike(postId,liked){
- if(liked){
-  const {error}=await db.from("likes").delete().eq("post_id",postId).eq("user_id",user.id);
-  if(error)notify(error.message);
- }else{
-  const {error}=await db.from("likes").insert({post_id:postId,user_id:user.id});
-  if(error)notify(error.message);
- }
- loadFeed();
+function likePost(id){
+ let p=state.posts.find(x=>x.id===id);if(!p)return;
+ if(p.likes.includes("demo"))p.likes=p.likes.filter(x=>x!=="demo");
+ else p.likes.push("demo");
+ save();renderFeed();
 }
-
-async function showComments(postId){
- const area=$("comments-"+postId);
- const {data,error}=await db.from("comments")
- .select("*,profiles(full_name)").eq("post_id",postId)
- .order("created_at",{ascending:true});
- if(error){notify(error.message);return}
- area.innerHTML=(data||[]).map(c=>`<div class="notice"><b>${escapeHTML(c.profiles?.full_name||"کاربر")}</b><p>${escapeHTML(c.content)}</p></div>`).join("")+
- `<input id="comment-${postId}" placeholder="نظر بنویس...">
- <button class="btn2" onclick="addComment('${postId}')">ارسال نظر</button>`;
+function commentPost(id){
+ let area=$("comments-"+id);
+ area.innerHTML=(state.comments[id]||[]).map(c=>`<div class="notice"><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div>`).join("")+
+ `<input id="c-${id}" placeholder="نظر بنویس..."><button class="btn2" onclick="addComment('${id}')">ارسال</button>`;
 }
-
-async function addComment(postId){
- const input=$("comment-"+postId);
- const content=input.value.trim();if(!content)return;
- const {error}=await db.from("comments").insert({post_id:postId,user_id:user.id,content});
- if(error){notify(error.message);return}
- showComments(postId);
+function addComment(id){
+ let text=$("c-"+id).value.trim();if(!text)return;
+ state.comments[id]=state.comments[id]||[];
+ state.comments[id].push({name:current.name,text});
+ save();commentPost(id);
 }
-
 function sharePost(id){
- const link=location.origin+location.pathname+"?post="+id;
- if(navigator.share)navigator.share({title:"HAZARA",url:link});
- else navigator.clipboard.writeText(link).then(()=>notify("لینک کپی شد."));
+ let url=location.href.split("?")[0]+"?post="+id;
+ if(navigator.share)navigator.share({title:"HAZARA",url});
+ else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert("لینک کپی شد."));
+ else prompt("لینک پست:",url);
 }
-
-async function loadStories(){
- const {data,error}=await db.from("stories")
- .select("*,profiles(id,full_name,avatar_url)")
- .gt("expires_at",new Date().toISOString())
- .order("created_at",{ascending:false});
- if(error)return;
- $("stories").innerHTML=`<div class="story" onclick="openModal('storyModal')"><img src="${escapeHTML(avatarFor(profile))}"><div>استوری من ＋</div></div>`+
- (data||[]).map(s=>`<div class="story" onclick="viewStory('${s.id}')">
- <img src="${escapeHTML(avatarFor(s.profiles))}"><div>${escapeHTML(s.profiles?.full_name||"کاربر")}</div></div>`).join("");
- window.storyCache=data||[];
-}
-
-async function createStory(){
- const file=$("storyFile").files[0];
- if(!file){notify("یک عکس یا ویدئو انتخاب کن.");return}
+async function addStory(){
+ let file=$("storyFile").files[0];if(!file){alert("یک عکس یا ویدئو انتخاب کن.");return}
  try{
-  const url=await uploadMedia(file,"stories");
-  const expires=new Date(Date.now()+24*60*60*1000).toISOString();
-  const {error}=await db.from("stories").insert({
-   user_id:user.id,media_url:url,
-   media_type:file.type.startsWith("video")?"video":"image",
-   expires_at:expires
+  let media=await fileData(file);
+  state.stories.unshift({
+   id:Date.now().toString(),media,
+   video:file.type.startsWith("video"),
+   name:current.name,avatar:current.avatar,
+   date:Date.now()
   });
-  if(error)throw error;
-  $("storyFile").value="";closeModals();loadStories();notify("استوری منتشر شد.");
- }catch(e){notify(e.message)}
+  save();closeModals();renderStories();
+ }catch(e){alert(e.message)}
 }
-
+function renderStories(){
+ state.stories=state.stories.filter(s=>Date.now()-s.date<86400000);
+ $("stories").innerHTML=`<div class="story" onclick="modal('storyModal')"><img src="${current.avatar}"><div>استوری من ＋</div></div>`+
+ state.stories.map(s=>`<div class="story" onclick="viewStory('${s.id}')"><img src="${s.avatar}"><div>${esc(s.name)}</div></div>`).join("");
+ save();
+}
 function viewStory(id){
- const s=(window.storyCache||[]).find(x=>x.id===id);if(!s)return;
- const media=s.media_type==="video"?
- `<video controls autoplay class="post-media" src="${escapeHTML(s.media_url)}"></video>`:
- `<img class="post-media" src="${escapeHTML(s.media_url)}">`;
- $("storyContent").innerHTML=`<h3>${escapeHTML(s.profiles?.full_name||"استوری")}</h3>${media}`;
- openModal("storyView");
+ let s=state.stories.find(x=>x.id===id);if(!s)return;
+ $("viewContent").innerHTML=s.video?`<video class="media" controls autoplay src="${s.media}"></video>`:`<img class="media" src="${s.media}">`;
+ modal("viewModal");
 }
-
-async function loadExplore(){
- const {data}=await db.from("posts")
- .select("*,profiles(id,full_name,username,avatar_url)")
- .order("created_at",{ascending:false}).limit(30);
- $("explorePosts").innerHTML=(data||[]).map(p=>postHTML(p,false)).join("");
+function editProfile(){
+ $("editName").value=current.name;
+ $("editBio").value=current.bio;
+ modal("editModal");
 }
-
-let searchTimer;
-async function searchUsers(){
- clearTimeout(searchTimer);
- searchTimer=setTimeout(async()=>{
-  const q=$("userSearch").value.trim();
-  if(q.length<2){$("userResults").innerHTML="";return}
-  const {data,error}=await db.from("profiles").select("*")
-   .or(`full_name.ilike.%${q}%,username.ilike.%${q}%`).limit(15);
-  if(error)return;
-  $("userResults").innerHTML=(data||[]).map(p=>`
-   <div class="card row spread">
-    <div class="row"><img class="avatar" src="${escapeHTML(avatarFor(p))}">
-    <div><b>${escapeHTML(p.full_name)}</b><div class="muted">@${escapeHTML(p.username)}</div></div></div>
-    ${p.id!==user.id?`<button class="btn2" onclick="toggleFollow('${p.id}',this)">فالو</button>`:""}
-    ${p.id!==user.id?`<button class="btn2" onclick="openChat('${p.id}','${escapeHTML(p.full_name)}')">پیام</button>`:""}
-   </div>`).join("");
- },350);
-}
-
-async function toggleFollow(id,button){
- const {data}=await db.from("follows").select("id")
- .eq("follower_id",user.id).eq("following_id",id).maybeSingle();
- if(data){
-  const {error}=await db.from("follows").delete().eq("id",data.id);
-  if(error){notify(error.message);return}
-  button.textContent="فالو";
- }else{
-  const {error}=await db.from("follows").insert({follower_id:user.id,following_id:id});
-  if(error){notify(error.message);return}
-  button.textContent="دنبال می‌کنی";
- }
- loadProfile();
-}
-
-async function searchYoutube(){
- const q=$("youtubeSearch").value.trim();
- if(!q)return;
- if(!YOUTUBE_API_KEY||YOUTUBE_API_KEY.includes("YOUR_")){
-  notify("کلید YouTube API را وارد کن.");return;
- }
- $("youtubeResults").innerHTML="در حال جست‌وجو...";
+async function saveProfile(){
+ current.name=$("editName").value.trim()||current.name;
+ current.bio=$("editBio").value.trim();
  try{
-  const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=10&q=${encodeURIComponent(q)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
-  const res=await fetch(url);const data=await res.json();
-  if(data.error)throw Error(data.error.message);
-  $("youtubeResults").innerHTML=(data.items||[]).map(v=>`
-   <div class="card">
-    <img class="post-media" src="${escapeHTML(v.snippet.thumbnails.high.url)}">
-    <h3>${escapeHTML(v.snippet.title)}</h3>
-    <p class="muted">${escapeHTML(v.snippet.channelTitle)}</p>
-    <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id.videoId)}" allowfullscreen></iframe>
-   </div>`).join("");
- }catch(e){$("youtubeResults").textContent=e.message}
+  let photo=$("editPhoto").files[0];
+  if(photo)current.avatar=await fileData(photo);
+  state.posts.filter(p=>p.user==="demo").forEach(p=>{
+   p.name=current.name;p.avatar=current.avatar;
+  });
+  save();closeModals();renderAll();
+ }catch(e){alert(e.message)}
 }
-
-async function openChat(id,name){
- currentChat=id;
- showPage("messages");
- $("chatWindow").classList.remove("hidden");
- $("chatTitle").textContent=name;
- await loadMessages();
+function renderProfile(){
+ $("topAvatar").src=current.avatar;
+ $("profileAvatar").src=current.avatar;
+ $("profileName").textContent=current.name;
+ $("profileBio").textContent=current.bio;
+ $("myCount").textContent=state.posts.filter(p=>p.user==="demo").length;
+ $("followers").textContent=state.follows.filter(f=>f.to==="demo").length;
+ $("following").textContent=state.follows.filter(f=>f.from==="demo").length;
+ $("myPosts").innerHTML=state.posts.filter(p=>p.user==="demo").map(p=>p.media?
+ (p.video?`<video src="${p.media}"></video>`:`<img src="${p.media}">`):"").join("");
 }
-
-function closeChat(){
- currentChat=null;$("chatWindow").classList.add("hidden");
+const sampleUsers=[
+ {id:"u1",name:"احمد رضایی",username:"ahmad",avatar:"https://i.pravatar.cc/100?img=12"},
+ {id:"u2",name:"سارا محمدی",username:"sara",avatar:"https://i.pravatar.cc/100?img=47"},
+ {id:"u3",name:"علی کریمی",username:"ali",avatar:"https://i.pravatar.cc/100?img=11"},
+ {id:"u4",name:"مریم احمدی",username:"maryam",avatar:"https://i.pravatar.cc/100?img=44"}
+];
+function renderExplore(){
+ $("explorePosts").innerHTML=state.posts.map(postHTML).join("")||"<p class='muted'>پستی برای نمایش وجود ندارد.</p>";
 }
-
-async function loadMessages(){
- if(!currentChat)return;
- const {data,error}=await db.from("messages").select("*")
- .or(`and(sender_id.eq.${user.id},recipient_id.eq.${currentChat}),and(sender_id.eq.${currentChat},recipient_id.eq.${user.id})`)
- .order("created_at",{ascending:true}).limit(100);
- if(error){$("chatMessages").textContent=error.message;return}
- $("chatMessages").innerHTML=(data||[]).map(m=>`
- <div class="notice" style="margin-right:${m.sender_id===user.id?"35px":"0"};margin-left:${m.sender_id===user.id?"0":"35px"}">
- ${escapeHTML(m.content)}
- <div class="muted">${new Date(m.created_at).toLocaleTimeString()}</div></div>`).join("");
+function searchUsers(){
+ let q=$("search").value.trim().toLowerCase();
+ let found=sampleUsers.filter(u=>(u.name+" "+u.username).toLowerCase().includes(q));
+ $("users").innerHTML=found.map(u=>{
+ let followed=state.follows.some(f=>f.from==="demo"&&f.to===u.id);
+ return `<div class="card row spread">
+ <div class="row"><img class="avatar" src="${u.avatar}"><div><b>${u.name}</b><div class="muted">@${u.username}</div></div></div>
+ <button class="btn2" onclick="follow('${u.id}')">${followed?"آنفالو":"فالو"}</button>
+ <button class="btn2" onclick="openChat('${u.id}','${u.name}')">پیام</button>
+ </div>`;
+ }).join("")||"<p class='muted'>کاربری پیدا نشد.</p>";
+}
+function follow(id){
+ let i=state.follows.findIndex(f=>f.from==="demo"&&f.to===id);
+ if(i>=0)state.follows.splice(i,1);
+ else{state.follows.push({from:"demo",to:id});notify("یک کاربر را دنبال کردی.");}
+ save();searchUsers();renderProfile();
+}
+function openChat(id,name){
+ chat={id,name};
+ page("messages");
+ $("chatBox").classList.remove("hidden");
+ $("chatName").textContent=name;
+ renderMessages();
+}
+function closeChat(){chat=null;$("chatBox").classList.add("hidden")}
+function renderChats(){
+ let ids=[...new Set(state.messages.map(m=>m.to==="demo"?m.from:m.to))];
+ $("chatList").innerHTML=ids.map(id=>{
+ let u=sampleUsers.find(x=>x.id===id);
+ return `<div class="card row" onclick="openChat('${id}','${u?.name||"کاربر"}')"><img class="avatar" src="${u?.avatar||"https://placehold.co/100"}"><b>${u?.name||"کاربر"}</b></div>`;
+ }).join("")||"<p class='muted'>هنوز گفتگویی نداری. از اکسپلور به یک کاربر پیام بده.</p>";
+}
+function renderMessages(){
+ if(!chat)return;
+ let list=state.messages.filter(m=>
+ (m.from==="demo"&&m.to===chat.id)||(m.from===chat.id&&m.to==="demo"));
+ $("chatMessages").innerHTML=list.map(m=>`<div class="notice" style="margin-right:${m.from==="demo"?"35px":"0"};margin-left:${m.from==="demo"?"0":"35px"}">${esc(m.text)}<div class="muted">${new Date(m.date).toLocaleTimeString("fa")}</div></div>`).join("");
  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
-
-async function sendMessage(){
- const content=$("messageInput").value.trim();
- if(!content||!currentChat)return;
- const {error}=await db.from("messages").insert({
-  sender_id:user.id,recipient_id:currentChat,content
- });
- if(error){notify(error.message);return}
- $("messageInput").value="";loadMessages();
+function sendMessage(){
+ let text=$("messageText").value.trim();if(!text||!chat)return;
+ state.messages.push({from:"demo",to:chat.id,text,date:Date.now()});
+ save();$("messageText").value="";renderMessages();renderChats();
 }
-
-async function loadChatList(){
- const {data,error}=await db.from("messages")
- .select("sender_id,recipient_id,created_at")
- .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
- .order("created_at",{ascending:false}).limit(100);
- if(error)return;
- const ids=[...new Set((data||[]).map(m=>m.sender_id===user.id?m.recipient_id:m.sender_id))];
- if(!ids.length){$("chatList").innerHTML="<p class='muted'>هنوز گفتگویی نداری. از اکسپلور به کاربران پیام بده.</p>";return}
- const {data:people}=await db.from("profiles").select("*").in("id",ids);
- $("chatList").innerHTML=(people||[]).map(p=>`
- <div class="card row" onclick="openChat('${p.id}','${escapeHTML(p.full_name)}')">
- <img class="avatar" src="${escapeHTML(avatarFor(p))}">
- <b>${escapeHTML(p.full_name)}</b><span class="muted">باز کردن گفتگو ←</span>
- </div>`).join("");
+function renderNotices(){
+ $("noticeList").innerHTML=state.notifications.map(n=>`<div class="notice">🔔 ${esc(n.text)}<div class="muted">${new Date(n.date).toLocaleString("fa")}</div></div>`).join("")||"<p class='muted'>اعلانی وجود ندارد.</p>";
 }
-
-function setupRealtime(){
- if(realtimeChannel)db.removeChannel(realtimeChannel);
- realtimeChannel=db.channel("hazara-live")
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{
-  const m=payload.new;
-  if(currentChat&&(m.sender_id===currentChat||m.sender_id===user.id))loadMessages();
-  loadChatList();
- }).subscribe();
+async function youtubeSearch(){
+ let q=$("ytQuery").value.trim();if(!q)return;
+ let key=prompt("برای جست‌وجوی YouTube کلید API را وارد کن:");
+ if(!key)return;
+ $("ytResults").innerHTML="در حال جست‌وجو...";
+ try{
+  let url="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&q="+encodeURIComponent(q)+"&key="+encodeURIComponent(key);
+  let r=await fetch(url),d=await r.json();
+  if(d.error)throw Error(d.error.message);
+  $("ytResults").innerHTML=d.items.map(v=>`
+   <div class="card">
+    <img class="media" src="${v.snippet.thumbnails.high.url}">
+    <h3>${esc(v.snippet.title)}</h3>
+    <iframe src="https://www.youtube-nocookie.com/embed/${v.id.videoId}" allowfullscreen></iframe>
+   </div>`).join("");
+ }catch(e){$("ytResults").textContent=e.message}
 }
-
-start();
+function renderAll(){
+ renderStories();renderFeed();renderProfile();renderExplore();renderChats();renderNotices();
+}
+load();
 </script>
 </body>
 </html>
