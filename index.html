@@ -172,10 +172,12 @@ small{color:var(--muted)}
 </nav></div>
 <script>
 const SUPABASE_URL="https://vnxieyyzkbwiznlptgio.supabase.co";
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZueGll eXl6a2J3aXpubHB0Z2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzcwNTIsImV4cCI6MjExMzgxMzA1Mn0.hjeowxbiP2wGBmHU2e7o6Xe58fNqEw9L4jmaF1I9jY".replaceAll(" ","");
+const SUPABASE_KEY="sb_publishable_pwHt4HLIEA0p0XYfLMOrMA_AefsjM-C";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const $=id=>document.getElementById(id);
 let user=null,profile=null,registerMode=false,currentPage="home";
+
 function safe(v=""){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function status(id,msg){if($(id))$(id).textContent=msg}
 function avatar(url){return url||"https://ui-avatars.com/api/?name=HJ&background=29251c&color=e7bd62"}
@@ -183,6 +185,7 @@ function date(v){return new Date(v).toLocaleString("fa-IR",{dateStyle:"short",ti
 function err(e){return e?.message||"خطای نامشخص"}
 function showAuth(){$("authPage").classList.remove("hidden");$("appPage").classList.add("hidden");$("bottomNav").classList.add("hidden")}
 function showApp(){$("authPage").classList.add("hidden");$("appPage").classList.remove("hidden");$("bottomNav").classList.remove("hidden")}
+
 function toggleAuth(){
  registerMode=!registerMode;
  $("authTitle").textContent=registerMode?"ساخت حساب جدید":"ورود به حساب";
@@ -190,6 +193,7 @@ function toggleAuth(){
  $("authSwitch").textContent=registerMode?"قبلاً حساب دارم":"ساخت حساب جدید";
  $("authName").classList.toggle("hidden",!registerMode);status("authStatus","");
 }
+
 async function authenticate(){
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!password)return status("authStatus","ایمیل و رمز عبور را وارد کن.");
@@ -200,13 +204,24 @@ async function authenticate(){
   if(!r.error&&!r.data.session){status("authStatus","ثبت‌نام انجام شد. ایمیلت را تأیید کن و سپس وارد شو.");return}
  }else r=await db.auth.signInWithPassword({email,password});
  if(r.error)return status("authStatus",err(r.error));
- user=r.data.user;if(r.data.session)await startApp();
+ user=r.data.user;
+ if(r.data.session)await startApp();
 }
-async function logout(){await db.auth.signOut();user=null;profile=null;showAuth()}
+
+async function logout(){
+ await db.auth.signOut();
+ user=null;profile=null;showAuth();
+}
+
 async function startApp(){
- const {data:{user:u}}=await db.auth.getUser();if(!u){showAuth();return}
- user=u;await loadProfile();showApp();openPage("home");
+ const {data:{user:u}}=await db.auth.getUser();
+ if(!u){showAuth();return}
+ user=u;
+ await loadProfile();
+ showApp();
+ openPage("home");
 }
+
 async function loadProfile(){
  const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
  if(error){console.error(error);return}
@@ -214,25 +229,38 @@ async function loadProfile(){
  if(!profile){
   const name=user.user_metadata?.full_name||user.email?.split("@")[0]||"کاربر هزاره‌جات";
   const r=await db.from("profiles").insert({id:user.id,full_name:name}).select().single();
-  if(r.error){console.error(r.error);return}profile=r.data;
+  if(r.error){console.error(r.error);return}
+  profile=r.data;
  }
  renderProfile();
 }
+
 function renderProfile(){
  if(!profile)return;
  $("myName").textContent=profile.full_name||"کاربر";
  $("myUsername").textContent="@"+(profile.username||"بدون‌نام‌کاربری")+" · شناسه: "+user.id;
  $("myAvatar").src=avatar(profile.avatar_url);
- $("editName").value=profile.full_name||"";$("editUsername").value=profile.username||"";
- $("editBio").value=profile.bio||"";$("editAvatar").value=profile.avatar_url||"";
+ $("editName").value=profile.full_name||"";
+ $("editUsername").value=profile.username||"";
+ $("editBio").value=profile.bio||"";
+ $("editAvatar").value=profile.avatar_url||"";
 }
+
 async function saveProfile(){
  const username=$("editUsername").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
- const values={full_name:$("editName").value.trim()||"کاربر هزاره‌جات",username:username||null,bio:$("editBio").value.trim(),avatar_url:$("editAvatar").value.trim()||null};
+ const values={
+  full_name:$("editName").value.trim()||"کاربر هزاره‌جات",
+  username:username||null,
+  bio:$("editBio").value.trim(),
+  avatar_url:$("editAvatar").value.trim()||null
+ };
  const {data,error}=await db.from("profiles").update(values).eq("id",user.id).select().single();
  if(error)return status("profileStatus",err(error));
- profile=data;renderProfile();status("profileStatus","پروفایل ذخیره شد.");
+ profile=data;
+ renderProfile();
+ status("profileStatus","پروفایل ذخیره شد.");
 }
+
 async function uploadMedia(file){
  if(!file)return null;
  if(file.size>30*1024*1024)throw new Error("حجم فایل باید کمتر از ۳۰ مگابایت باشد.");
@@ -242,17 +270,24 @@ async function uploadMedia(file){
  if(error)throw error;
  return db.storage.from("hazara-media").getPublicUrl(path).data.publicUrl;
 }
+
 async function createPost(){
  const content=$("postText").value.trim(),file=$("postFile").files[0];
  if(!content&&!file)return status("postStatus","متن یا فایل انتخاب کن.");
  status("postStatus","در حال انتشار...");
  try{
-  const url=await uploadMedia(file),type=file?(file.type.startsWith("video/")?"video":"image"):"text";
+  const url=await uploadMedia(file);
+  const type=file?(file.type.startsWith("video/")?"video":"image"):"text";
   const {error}=await db.from("posts").insert({user_id:user.id,content,media_url:url,media_type:type,visibility:"public"});
   if(error)throw error;
-  $("postText").value="";$("postFile").value="";status("postStatus","پست با موفقیت منتشر شد.");await loadFeed();
+  $("postText").value="";
+  $("postFile").value="";
+  status("postStatus","پست با موفقیت منتشر شد.");
+  await loadFeed();
  }catch(e){status("postStatus",err(e))}
-}async function loadFeed(target="feed",mine=false){
+}
+
+async function loadFeed(target="feed",mine=false){
  const query=db.from("posts").select("id,user_id,content,media_url,media_type,visibility,created_at").order("created_at",{ascending:false}).limit(50);
  if(mine)query.eq("user_id",user.id);
  const {data,error}=await query;
@@ -270,9 +305,12 @@ async function renderPosts(target,posts){
   db.from("follows").select("following_id").eq("follower_id",user.id)
  ]);
  const people=Object.fromEntries((pr.data||[]).map(p=>[p.id,p]));
- const likes=lr.data||[],following=new Set((fr.data||[]).map(x=>x.following_id));
+ const likes=lr.data||[];
+ const following=new Set((fr.data||[]).map(x=>x.following_id));
  $(target).innerHTML=posts.map(p=>{
-  const person=people[p.user_id]||{},liked=likes.some(x=>x.post_id===p.id&&x.user_id===user.id),count=likes.filter(x=>x.post_id===p.id).length;
+  const person=people[p.user_id]||{};
+  const liked=likes.some(x=>x.post_id===p.id&&x.user_id===user.id);
+  const count=likes.filter(x=>x.post_id===p.id).length;
   let media="";
   if(p.media_url&&p.media_type==="video")media='<video class="post-media" controls src="'+safe(p.media_url)+'"></video>';
   else if(p.media_url)media='<img class="post-media" src="'+safe(p.media_url)+'" alt="رسانه پست">';
@@ -290,6 +328,7 @@ async function toggleLike(postId){
  if(r.error)return alert(err(r.error));
  await refreshCurrent();
 }
+
 async function showComments(postId){
  const el=$("comments-"+postId);
  if(!el)return;
@@ -364,8 +403,7 @@ async function addStory(){
 async function viewStory(id){
  const {data,error}=await db.from("stories").select("media_url,media_type").eq("id",id).single();
  if(error)return alert(err(error));
- if(data.media_type==="video")window.open(data.media_url,"_blank");
- else window.open(data.media_url,"_blank");
+ window.open(data.media_url,"_blank");
 }
 
 async function createChannel(){
