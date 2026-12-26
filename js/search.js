@@ -1,4 +1,4 @@
-import { supabase, showToast } from "./config.js";
+import { supabase } from "./config.js";
 
 let searchTimer = null;
 let currentSearch = "";
