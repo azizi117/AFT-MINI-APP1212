@@ -6,7 +6,7 @@ import { initPosts } from "./posts.js";
 import { initStories } from "./stories.js";
 import { initComments } from "./comments.js";
 import { initLikes } from "./likes.js";
-import { initProfile } from "./profile.js?v=4d07ad5";
+import { initProfile } from "./profile.js?v=12f0680";
 import { initFollowButtons } from "./follow.js";
 import { initMessages } from "./messages.js";
 import { initCallSystem } from "./calls.js";
