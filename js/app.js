@@ -225,7 +225,22 @@ async function startApplication() {
 
         listenToAuthentication();
 
-        await checkCurrentSession();
+        // Never leave the user stuck on the loading screen if session
+        // restoration is delayed by the browser or network.
+        let startupTimer;
+        try {
+            await Promise.race([
+                checkCurrentSession(),
+                new Promise((_, reject) => {
+                    startupTimer = setTimeout(
+                        () => reject(new Error("Session check timed out")),
+                        8000
+                    );
+                })
+            ]);
+        } finally {
+            clearTimeout(startupTimer);
+        }
 
     } catch (error) {
         console.error(
