@@ -12,7 +12,8 @@ import { initMessages } from "./messages.js";
 import { initGroups } from "./groups.js";
 import { initChannels } from "./channels.js";
 import { initNotifications } from "./notifications.js";
-import { initSearch } from "./search.js";\nimport { initSettings } from "./settings.js";
+import { initSearch } from "./search.js";
+import { initSettings } from "./settings.js";
 
 let currentUserId = null;
 let initializedUserId = null;
@@ -31,7 +32,8 @@ const appModules = [
     ["groups", initGroups],
     ["channels", initChannels],
     ["notifications", initNotifications],
-    ["search", initSearch],\n    ["settings", initSettings]
+    ["search", initSearch],
+    ["settings", initSettings]
 ];
 
 function getElement(id) {
