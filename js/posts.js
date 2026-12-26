@@ -5,12 +5,14 @@
 
 import { supabase } from "./config.js";
 import { uploadMedia } from "./upload.js";
+import { initLikes } from "./likes.js";
 
 const $ = id => document.getElementById(id);
 
 let postsLoading = false;
 let postsInitialized = false;
 let videoObserver = null;
+let currentFeedMode = "for-you";
 
 function notify(message, type = "info") {
     const container = $("toastContainer");
@@ -219,6 +221,7 @@ function createPostCard(post, profile = null) {
     );
 
     commentButton.type = "button";
+    commentButton.dataset.postId = post.id;
 
     commentButton.addEventListener("click", () => {
         window.dispatchEvent(
@@ -314,12 +317,32 @@ export async function loadPosts() {
     );
 
     try {
-        const { data: posts, error } = await supabase
+        let postsQuery = supabase
             .from("posts")
             .select("*")
             .order("created_at", { ascending: false })
             .limit(50);
 
+        if (currentFeedMode === "following") {
+            const user = await getUser();
+            const { data: follows, error: followsError } = await supabase
+                .from("follows")
+                .select("following_id")
+                .eq("follower_id", user.id);
+
+            if (followsError) throw followsError;
+
+            const followedIds = (follows || []).map(item => item.following_id);
+            if (!followedIds.length) {
+                feed.replaceChildren();
+                feed.appendChild(element("div", "empty-state", "هنوز کسی را دنبال نمی‌کنید. از اکسپلور کاربران را پیدا و دنبال کنید."));
+                return;
+            }
+
+            postsQuery = postsQuery.in("user_id", followedIds);
+        }
+
+        const { data: posts, error } = await postsQuery;
         if (error) throw error;
 
         feed.replaceChildren();
@@ -353,6 +376,7 @@ export async function loadPosts() {
         }
 
         setupVideoAutoplay(feed);
+        await initLikes();
 
     } catch (error) {
         console.error("Posts loading error:", error);
@@ -454,6 +478,20 @@ export function initPosts() {
     });
 
     $("refreshFeed")?.addEventListener("click", loadPosts);
+
+    document.querySelectorAll("[data-feed-mode]").forEach(button => {
+        button.addEventListener("click", () => {
+            const mode = button.dataset.feedMode;
+            if (!["for-you", "following"].includes(mode) || mode === currentFeedMode) return;
+            currentFeedMode = mode;
+            document.querySelectorAll("[data-feed-mode]").forEach(tab => {
+                const active = tab === button;
+                tab.classList.toggle("active", active);
+                tab.setAttribute("aria-selected", String(active));
+            });
+            loadPosts();
+        });
+    });
 
     window.addEventListener(
         "hazara:post-created",
