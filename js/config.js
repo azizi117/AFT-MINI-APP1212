@@ -3,8 +3,29 @@
    SUPABASE CONFIGURATION
 ========================================= */
 
-import { createClient } from
-    "https://esm.sh/@supabase/supabase-js@2";
+/*
+ * Load the Supabase SDK with a fallback CDN.
+ * A failure at the primary CDN must not prevent the app
+ * from starting when the fallback is reachable.
+ */
+let createClient;
+try {
+    ({ createClient } = await import(
+        "https://esm.sh/@supabase/supabase-js@2"
+    ));
+} catch (primaryError) {
+    console.warn("Primary Supabase CDN failed; trying fallback.", primaryError);
+    try {
+        ({ createClient } = await import(
+            "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+        ));
+    } catch (fallbackError) {
+        console.error("Both Supabase CDNs failed.", fallbackError);
+        throw new Error(
+            "بارگذاری سرویس برنامه ناموفق بود. اینترنت را بررسی و صفحه را دوباره باز کنید."
+        );
+    }
+}
 
 /* SUPABASE PROJECT */
 export const SUPABASE_URL =
