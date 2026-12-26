@@ -1,391 +1,572 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#030407">
-<title>هزاره‌جات | HAZARA JAT</title>
+<title>HAZARA JAT | هزاره‌جات</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root {
- --bg:#030407; --panel:#090d17; --panel2:#101522;
- --gold:#ffd36e; --gold2:#bd8128; --gold3:#fff0b0;
- --line:#76582e; --muted:#a9afbc; --blue:#65aaff;
- --red:#ff4d68; --radius:22px;
+:root{
+ --bg:#030407;--panel:#090d17;--panel2:#101522;
+ --gold:#ffd36e;--gold2:#bd8128;--gold3:#fff0b0;
+ --line:#76582e;--muted:#a9afbc;--blue:#65aaff;--red:#ff4d68;
 }
-* { box-sizing:border-box; }
-html { background:var(--bg); scroll-behavior:smooth; }
-body {
- margin:0; color:#fff; background:var(--bg);
- font-family:Vazirmatn,system-ui,sans-serif;
- padding-bottom:105px; min-height:100vh;
-}
-button,input,textarea { font:inherit; }
-button { cursor:pointer; color:inherit; }
-img,video { max-width:100%; }
-button:focus-visible,input:focus-visible,textarea:focus-visible {
- outline:2px solid var(--gold); outline-offset:3px;
-}
-.app { width:100%; max-width:708px; margin:auto; overflow:hidden; }
-.top-cover {
- height:244px; position:relative; overflow:hidden;
- background:
- linear-gradient(180deg,#02040a 0%,#02040a18 46%,#030407 100%),
- url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400") center 48%/cover;
- border-bottom:1px solid #9c742f;
-}
-.statusbar {
- height:30px; padding:3px 35px; display:flex;
- justify-content:space-between; align-items:center;
- color:#f5f5f5; font:600 13px Arial,sans-serif;
-}
-.status-icons { display:flex; gap:8px; align-items:center; }
-.header-row {
- height:125px; display:flex; align-items:center;
- justify-content:space-around; gap:7px; padding:5px 12px;
- position:relative; z-index:2;
-}
-.header-action {
- width:43px; height:43px; flex:0 0 43px;
- border-radius:50%; border:1px solid #80612e;
- background:#070a12dd; color:var(--gold);
- font-size:23px; box-shadow:0 0 12px #f4bb4933;
-}
-.brand { display:flex; align-items:center; gap:11px; }
-.brand-seal {
- width:132px; height:132px; flex:0 0 132px;
- border-radius:50%; border:3px solid var(--gold);
- background:radial-gradient(circle,#2d210d 0%,#090a0d 62%,#020306 100%);
- display:grid; place-items:center; position:relative;
- box-shadow:0 0 9px #ffcf5c,0 0 25px #e6a42f88,inset 0 0 20px #e6a42f55;
-}
-.brand-seal:before {
- content:"♛"; position:absolute; top:4px;
- color:var(--gold3); font-size:31px; text-shadow:0 0 12px #ffbf36;
-}
-.brand-seal:after {
- content:""; position:absolute; width:80%; height:24%;
- bottom:9px; border-bottom:2px solid #d5b16b;
- clip-path:polygon(0 100%,18% 0,38% 100%,60% 0,82% 100%,100% 0);
-}
-.brand-seal b {
- font:900 76px Georgia,serif; color:#ffe09a;
- text-shadow:0 0 10px #d89a2b,2px 3px #52340d;
-}
-.brand-copy { text-align:center; min-width:0; }
-.brand-copy h1 {
- margin:0; white-space:nowrap; font-size:clamp(22px,5vw,39px);
- color:#ffd36e; text-shadow:0 2px 3px #8d5100,0 0 13px #ffb82e;
- font-weight:900;
-}
-.brand-copy .latin { display:block; letter-spacing:5px; font:600 11px Arial,sans-serif; color:#ffe0a0; margin-top:5px; }
-.brand-copy .slogan { display:block; font-size:12px; color:#f6c75f; margin-top:7px; }
-.cover-rule { position:absolute; bottom:11px; width:100%; text-align:center; color:var(--gold); font-size:11px; letter-spacing:2px; }
-.cover-rule:before,.cover-rule:after { content:"━━━━"; margin:0 12px; color:#b88a39; }
-.content { padding:0 15px; }
-.profile-card {
- margin-top:-1px; min-height:148px; padding:12px;
- display:flex; align-items:center; gap:10px;
- background:linear-gradient(110deg,#090d18,#05070d 65%,#12101a);
- border:1px solid #6f6d79; border-radius:26px;
- box-shadow:0 0 15px #e7ae3b24,inset 0 0 17px #ffffff08;
- position:relative; z-index:3;
-}
-.avatar-wrap { position:relative; flex:0 0 auto; }
-.avatar {
- width:105px; height:105px; object-fit:cover;
- border-radius:50%; border:3px solid var(--gold);
- padding:3px; background:#090b12;
- box-shadow:0 0 12px #ffc44d88;
-}
-.verified {
- position:absolute; bottom:1px; right:1px;
- width:25px; height:25px; border-radius:50%;
- display:grid; place-items:center; color:#171006;
- background:var(--gold); border:2px solid #080a10; font-weight:900;
-}
-.profile-info { flex:1; min-width:0; }
-.profile-name { font-size:20px; font-weight:900; white-space:nowrap; }
-.profile-handle { color:#b6bac5; font-size:12px; }
-.profile-bio { margin-top:8px; font-size:11px; white-space:nowrap; }
-.edit-profile {
- margin-top:8px; padding:6px 12px; border-radius:20px;
- border:1px solid #bd8c36; color:var(--gold);
- background:#100e0a; font-size:11px;
-}
-.profile-stats { display:flex; gap:12px; text-align:center; }
-.profile-stats strong { display:block; font-size:18px; }
-.profile-stats small { color:#c0c2ca; font-size:10px; white-space:nowrap; }
-.section-head {
- display:flex; align-items:center; justify-content:space-between;
- margin:19px 4px 10px;
-}
-.section-head h2 { margin:0; font-size:19px; font-weight:800; }
-.outline-btn {
- border:1px solid #b78b3e; background:#100e0a;
- color:var(--gold); border-radius:22px; padding:7px 12px; font-size:11px;
-}
-.story-strip {
- display:flex; gap:12px; overflow-x:auto; padding:5px 2px 12px;
- scrollbar-width:none;
-}
-.story-strip::-webkit-scrollbar { display:none; }
-.story-item { flex:0 0 83px; text-align:center; cursor:pointer; }
-.story-ring {
- width:78px; height:78px; margin:auto; padding:3px;
- border-radius:50%;
- background:linear-gradient(135deg,#fff1ad,#d68d1d,#fff1ad);
- box-shadow:0 0 12px #ffc14a66;
-}
-.story-ring img {
- width:100%; height:100%; object-fit:cover; border-radius:50%;
- border:3px solid #080a10;
-}
-.story-plus {
- width:100%; height:100%; border-radius:50%;
- display:grid; place-items:center; background:#090c14;
- color:var(--gold); font-size:36px;
-}
-.story-item span { display:block; margin-top:5px; font-size:11px; white-space:nowrap; }
-.hero-banner {
- height:238px; position:relative; overflow:hidden;
- border:2px solid #d5a247; border-radius:24px;
- background:
- linear-gradient(90deg,#03040718,#03040799),
- url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200") center/cover;
- box-shadow:0 0 17px #f4bb4b44;
-}
-.hero-banner:before,.hero-banner:after {
- content:""; position:absolute; left:-5%; right:-5%; height:30px;
- border:4px solid #f3c14f; border-radius:50%;
- filter:drop-shadow(0 0 8px #ffc33e);
-}
-.hero-banner:before { bottom:-17px; }
-.hero-banner:after { bottom:-26px; border-color:#a66b19; }
-.hero-copy {
- position:absolute; z-index:1; right:7%; top:20%;
- text-align:right; text-shadow:0 3px 8px #000;
-}
-.hero-copy h2 {
- color:var(--gold); margin:0; font-size:clamp(36px,8vw,59px);
- text-shadow:0 2px 4px #9c5e0b,0 0 13px #f6b52e;
-}
-.hero-copy p { margin:2px 0 13px; font-size:14px; }
-.gold-pill {
- border:1px solid #fff0a2; border-radius:28px; padding:10px 18px;
- color:#1b1203; font-weight:900;
- background:linear-gradient(100deg,#ffe8a6,#efa91e);
- box-shadow:0 0 12px #ffbd3e88;
-}
-.banner-dots { text-align:center; color:#5f6575; letter-spacing:8px; margin:9px; }
-.banner-dots .on { color:var(--gold); }
-.composer-row { display:flex; gap:10px; margin:19px 0 20px; }
-.composer-input {
- flex:1; min-width:0; border:1px solid #9a783e;
- border-radius:22px; padding:15px; color:#fff;
- background:linear-gradient(110deg,#151a27,#070910);
- box-shadow:0 0 12px #ffca4920;
-}
-.composer-tools {
- display:flex; gap:5px; padding:7px;
- border:1px solid #987132; border-radius:19px;
- background:#0b0e18;
-}
-.composer-tools button { background:none; border:0; color:#ffe1a1; font-size:25px; padding:3px 7px; }
-.post-card {
- background:linear-gradient(145deg,#111725,#06080e);
- border:1px solid #76582e; border-radius:23px;
- overflow:hidden; margin-bottom:19px;
- box-shadow:0 0 14px #e3a7391c;
-}
-.post-header { display:flex; align-items:center; gap:11px; padding:13px; }
-.post-header .avatar { width:59px; height:59px; }
-.post-user { flex:1; min-width:0; }
-.post-user strong { font-size:16px; }
-.post-user small { display:block; color:#a5abba; font-size:11px; }
-.post-more { background:none; border:0; color:#ddd; font-size:24px; }
-.post-caption { padding:0 15px 12px; font-size:13px; line-height:2; white-space:pre-wrap; }
-.post-media { display:block; width:100%; max-height:500px; object-fit:cover; background:#050609; }
-.post-actions { display:flex; align-items:center; justify-content:space-around; gap:4px; padding:12px 5px; }
-.post-actions button { background:none; border:0; color:#e4e6ed; font-size:14px; white-space:nowrap; }
-.post-actions .liked { color:#ff4e68; }
-.post-actions .saved { color:var(--gold); }
-.post-actions small { color:#b5b7c0; font-size:11px; }
-.comment-area { padding:0 13px 13px; }
-.comment-list p { margin:5px 0; color:#c5c8d0; font-size:11px; }
-.comment-form { display:flex; gap:6px; }
-.comment-form input { flex:1; min-width:0; margin:0; border-radius:20px; padding:9px; }
-.comment-form button { border:0; background:none; color:var(--gold); }
-.page { display:none; padding-top:16px; }
-.page.active { display:block; }
-.panel {
- background:#0d111b; border:1px solid #76582e;
- border-radius:20px; padding:16px; margin-bottom:14px;
-}
-.panel h2 { color:var(--gold); font-size:18px; margin:0 0 12px; }
-.field,textarea {
- width:100%; background:#070a11; border:1px solid #343b4b;
- border-radius:12px; color:#fff; padding:12px; margin:6px 0;
- outline:none;
-}
-textarea { min-height:90px; resize:vertical; }
-.gold-button {
- display:inline-block; border:0; border-radius:25px;
- background:linear-gradient(110deg,#ffe7a7,#d99a2b);
- color:#1a1103; padding:11px 18px; font-weight:900;
-}
-.file-label {
- display:block; border:1px dashed #b78b3e; color:var(--gold);
- padding:13px; text-align:center; border-radius:12px; margin:10px 0;
-}
-.file-label input { display:none; }
-'''.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
-.gallery img,.gallery video { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; }
-.bottom-nav {
- position:fixed; z-index:20; bottom:8px; left:10px; right:10px;
- max-width:740px; margin:auto; height:77px;
- border:1px solid #d0a04a; border-radius:25px;
- background:linear-gradient(110deg,#080b14f5,#151522f5,#080a12f5);
- box-shadow:0 0 16px #f3b94355,inset 0 0 15px #f3b94320;
- display:flex; justify-content:space-around; align-items:center;
- backdrop-filter:blur(18px);
-}
-.bottom-nav button {
- min-width:54px; background:none; border:0; color:#c1c4cf;
- display:flex; flex-direction:column; align-items:center; gap:2px;
- font-size:11px;
-}
-.bottom-nav i { font-style:normal; font-size:26px; }
-.bottom-nav button.active { color:#ffda85; text-shadow:0 0 12px #ffbf4d; }
-.bottom-nav button.active i { font-size:29px; }
-.modal {
- display:none; position:fixed; inset:0; z-index:60;
- background:#000d; align-items:center; justify-content:center; padding:14px;
-}
-.modal.open { display:flex; }
-.modal-box {
- width:min(460px,100%); max-height:90vh; overflow:auto;
- background:#111724; border:1px solid var(--gold);
- border-radius:23px; padding:19px; box-shadow:0 0 30px #ffbd4c33;
-}
-.modal-head { display:flex; align-items:center; justify-content:space-between; }
-.modal-head h3 { color:var(--gold); margin:0; }
-.modal-head button { border:0; background:none; color:#fff; font-size:25px; }
-.toast {
- display:none; position:fixed; z-index:100; bottom:100px; left:50%;
- transform:translateX(-50%); background:#19150c;
- border:1px solid var(--gold); border-radius:25px;
- padding:11px 18px; color:#ffe1a0; font-size:12px; white-space:nowrap;
-}
-.empty { text-align:center; color:#a5a9b3; padding:30px 10px; }
-.empty b { display:block; color:var(--gold); font-size:32px; }
-@media(max-width:540px) {
- .top-cover { height:226px; }
- .header-row { height:125px; padding:4px; gap:4px; }
- .brand-seal { width:105px; height:105px; flex-basis:105px; }
- .brand-seal b { font-size:62px; }
- .brand-copy h1 { font-size:23px; }
- .brand-copy .latin { letter-spacing:3px; font-size:9px; }
- .header-action { width:36px; height:36px; flex-basis:36px; font-size:20px; }
- .content { padding:0 12px; }
- .profile-card { min-height:145px; gap:7px; padding:9px; }
- .avatar { width:82px; height:82px; }
- .profile-name { font-size:15px; }
- .profile-handle { font-size:10px; }
- .profile-bio { font-size:9px; }
- .profile-stats { gap:7px; }
- .profile-stats strong { font-size:15px; }
- .profile-stats small { font-size:8px; }
- .hero-banner { height:215px; }
-}
-@media(max-width:390px) {
- .brand-seal { width:85px; height:85px; flex-basis:85px; }
- .brand-seal b { font-size:51px; }
- .brand-copy h1 { font-size:20px; }
- .profile-card { flex-wrap:wrap; }
- .profile-stats { margin-right:auto; }
-}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#17202d 0,#030407 52%);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button:active{transform:scale(.97)}
+.hidden{display:none!important}
+.app{max-width:620px;margin:auto;min-height:100vh;padding-bottom:90px}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#080b12d9;backdrop-filter:blur(18px);border-bottom:1px solid #76582e55}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0b0,#bd8128);color:#1a1204;font-size:23px;font-weight:900;box-shadow:0 0 25px #ffd36e44}
+.brand h1{font-size:16px;margin:0;color:var(--gold);letter-spacing:1px}
+.brand small{display:block;color:#aeb5c3;font-size:10px;margin-top:4px;direction:ltr}
+.glass{background:linear-gradient(135deg,#ffffff13,#ffffff04);border:1px solid #ffffff20;box-shadow:inset 0 1px #ffffff12,0 8px 25px #0005;backdrop-filter:blur(16px)}
+.iconbtn{width:39px;height:39px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff20;font-size:18px}
+.hero{margin:14px 13px 12px;border-radius:23px;overflow:hidden;position:relative;min-height:150px;background:linear-gradient(0deg,#030407 0%,#03040744 100%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900') center/cover}
+.hero-content{padding:23px 20px}
+.hero h2{color:var(--gold);font-size:25px;margin:0 0 9px}
+.hero p{font-size:12px;color:#e3e3e3;line-height:2;margin:0}
+.goldbtn{border:0;border-radius:14px;padding:11px 16px;color:#1c1304;font-weight:bold;background:linear-gradient(120deg,#fff0b0,#e7b64f,#bd8128);box-shadow:0 5px 20px #e6ae3d30}
+.outlinebtn{border:1px solid #ffd36e66;border-radius:13px;padding:10px 14px;background:#ffd36e0c;color:var(--gold)}
+.section-title{display:flex;justify-content:space-between;align-items:center;padding:13px 16px 9px}
+.section-title strong{color:var(--gold);font-size:14px}
+.section-title span{font-size:11px;color:var(--muted)}
+.stories{display:flex;gap:13px;padding:8px 14px 15px;overflow-x:auto}
+.story{min-width:65px;text-align:center;cursor:pointer}
+.story-ring{width:60px;height:60px;padding:3px;border-radius:50%;border:2px solid var(--gold);margin:auto;display:grid;place-items:center;background:#171b26}
+.story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.story label{display:block;font-size:10px;color:#d4d7de;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addstory{font-size:28px;color:var(--gold)}
+.quickpost{margin:5px 13px 15px;padding:13px;border-radius:18px;display:flex;align-items:center;gap:10px}
+.quickpost input{flex:1;min-width:0;background:#ffffff09;border:1px solid #ffffff18;border-radius:13px;padding:12px;color:white;outline:none}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #ffd36e88}
+.post{margin:12px 13px;border-radius:20px;overflow:hidden}
+.post-head{display:flex;align-items:center;gap:10px;padding:13px}
+.post-user{flex:1}
+.post-user strong{font-size:13px}
+.post-user small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.post-media{width:100%;max-height:520px;object-fit:cover;background:#111;display:block}
+.post-caption{font-size:13px;line-height:2;padding:10px 14px;color:#eee;white-space:pre-wrap}
+.post-actions{display:flex;justify-content:space-around;align-items:center;padding:11px 7px;border-top:1px solid #ffffff12}
+.action{background:none;border:0;color:#d4d8e0;font-size:12px;padding:7px}
+.action.liked{color:var(--red)}
+.action.saved{color:var(--gold)}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(620px,100%);height:72px;display:flex;justify-content:space-around;align-items:center;background:#080b12eF;border-top:1px solid #ffd36e44;backdrop-filter:blur(22px);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.navitem{border:0;background:none;color:#939aa8;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;min-width:53px}
+.navitem b{font-size:21px;font-weight:normal}
+.navitem.active{color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+.panel{margin:13px;padding:16px;border-radius:20px}
+.profile-cover{height:115px;border-radius:16px;background:linear-gradient(0deg,#080b12,#17283c),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700') center/cover}
+.profile-main{text-align:center;margin-top:-42px}
+.profile-main .avatar{width:84px;height:84px;border:3px solid #ffd36e;background:#111}
+.profile-main h2{font-size:18px;margin:8px 0 4px;color:var(--gold)}
+.profile-main p{font-size:12px;color:var(--muted);line-height:1.9}
+.stats{display:flex;justify-content:space-around;margin:16px 0;text-align:center}
+.stats strong{display:block;color:var(--gold);font-size:17px}
+.stats small{color:var(--muted);font-size:10px}
+.field{width:100%;background:#ffffff09;border:1px solid #ffffff20;border-radius:13px;padding:13px;color:white;outline:none;margin:6px 0}
+textarea.field{resize:vertical;min-height:85px}
+.gridposts{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px}
+.gridposts img,.gridposts video{width:100%;aspect-ratio:1;object-fit:cover;background:#111}
+.userrow,.chatrow{display:flex;align-items:center;gap:11px;padding:12px;border-bottom:1px solid #ffffff10}
+.userrow .details,.chatrow .details{flex:1;min-width:0}
+.userrow strong,.chatrow strong{font-size:13px}
+.userrow small,.chatrow small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modalbox{width:min(620px,100%);max-height:90vh;overflow:auto;background:#0b101b;border:1px solid #76582e88;border-radius:24px 24px 0 0;padding:19px 16px 30px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modalhead strong{color:var(--gold)}
+.close{background:#ffffff12;border:1px solid #ffffff20;border-radius:10px;width:34px;height:34px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#171d29;border:1px solid #ffd36e88;border-radius:13px;padding:12px 18px;font-size:12px;z-index:100;display:none;max-width:90%;text-align:center}
+.login{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at top,#1b2635,#030407 70%);display:flex;align-items:center;justify-content:center;padding:22px}
+.loginbox{width:min(430px,100%);padding:25px;border-radius:25px;text-align:center}
+.loginbox .logo{width:75px;height:75px;font-size:38px;margin:0 auto 15px}
+.loginbox h1{color:var(--gold);font-size:24px}
+.loginbox p{font-size:12px;color:#aeb5c3;line-height:2}
+.chatbox{height:48vh;overflow:auto;padding:8px}
+.bubble{max-width:82%;padding:11px 13px;border-radius:15px;background:#ffffff12;margin:7px 0;font-size:12px;line-height:1.8}
+.bubble.mine{margin-right:auto;background:#8b632b55;border:1px solid #ffd36e55}
+.chatinput{display:flex;gap:8px}
+.chatinput input{flex:1;min-width:0}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:12px;line-height:2}
+.searchbar{display:flex;gap:8px;padding:12px}
+.searchbar input{flex:1}
+.story-view{position:fixed;inset:0;z-index:80;background:#030407;display:none;align-items:center;justify-content:center;flex-direction:column}
+.story-view.open{display:flex}
+.story-view img,.story-view video{max-width:100%;max-height:78vh;object-fit:contain}
+.story-view .storytop{width:100%;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.muted{color:var(--muted);font-size:11px}
+@media(min-width:620px){.bottomnav{border-radius:18px 18px 0 0}}
+</style>
+</head>
 <body>
-<div class="app">
-<header class="top-cover">
- <div class="statusbar"><span>4:17</span><span class="status-icons">◉ ▰ ▣ 94%</span></div>
- <div class="header-row">
-  <button class="header-action" onclick="showPage('vip')">♛</button>
-  <button class="header-action" onclick="showPage('notifications')">♟</button>
-  <div class="brand">
-   <div class="brand-seal"><b>H</b></div>
-   <div class="brand-copy"><h1>هزاره‌جات</h1><span class="latin">HAZARA JAT</span><span class="slogan">با هم، قوی‌تر</span></div>
-  </div>
-  <button class="header-action" onclick="showPage('search')">⌕</button>
-  <button class="header-action" onclick="showPage('menu')">☰</button>
+
+<div class="login" id="login">
+ <div class="loginbox glass">
+  <div class="logo">H</div>
+  <h1>HAZARA JAT</h1>
+  <p>به جامعه هزاره‌جات خوش آمدی<br>یک فضای اجتماعی برای ارتباط و اشتراک‌گذاری</p>
+  <input id="phone" class="field" type="tel" placeholder="شماره تلفن خود را وارد کن">
+  <input id="displayName" class="field" placeholder="نام نمایشی شما">
+  <button class="goldbtn" style="width:100%;margin-top:10px" onclick="loginUser()">ورود / ثبت‌نام</button>
+  <p>ورود در این نسخه فقط محلی است و پیامک ارسال نمی‌شود.</p>
  </div>
- <div class="cover-rule">سرزمین افتخار و اتحاد</div>
-</header>
-<main class="content">
-<section class="page active" id="home">
- <div class="profile-card">
-  <div class="avatar-wrap"><img class="avatar" id="homeAvatar" alt="عکس پروفایل"><span class="verified">✓</span></div>
-  <div class="profile-info">
-   <div class="profile-name" id="homeName">علی شریفی 👑</div>
-   <div class="profile-handle" id="homeHandle">@ali_hazarajat</div>
-   <div class="profile-bio">💙 🇦🇫 هزاره‌جات سرزمین افتخار و غرور</div>
-   <button class="edit-profile" onclick="showPage('profile')">ویرایش پروفایل　✎</button>
-  </div>
-  <div class="profile-stats">
-   <div><strong id="postCount">248</strong><small>پست</small></div>
-   <div><strong>12.5K</strong><small>دنبال‌کننده</small></div>
-   <div><strong>532</strong><small>دنبال‌شونده</small></div>
-  </div>
- </div>
- <div class="section-head"><h2>استوری‌ها</h2><button class="outline-btn" onclick="openModal('storyModal')">مشاهده همه ❯</button></div>
- <div class="story-strip" id="stories"></div>
- <div class="hero-banner">
-  <div class="hero-copy"><h2>هزاره‌جات</h2><p>سرزمین زیبایی، فرهنگ و اتحاد</p><button class="gold-pill" onclick="showPage('explore')">به خانواده هزاره‌جات خوش آمدید ♥</button></div>
- </div>
- <div class="banner-dots"><span class="on">●</span> ● ●</div>
- <div class="composer-row">
-  <input class="composer-input" placeholder="چه چیزی در ذهنته؟..." readonly onclick="openModal('postModal')">
-  <div class="composer-tools"><button onclick="openModal('postModal')">📷</button><button onclick="openModal('postModal')">▧</button></div>
- </div>
- <div id="feed"></div>
-</section>
-<section class="page" id="explore">
- <div class="section-head"><h2>اکسپلور هزاره‌جات</h2></div>
- <input class="field" id="exploreSearch" placeholder="جستجو در پست‌ها..." oninput="renderExplore()">
- <div id="exploreFeed"></div>
-</section>
-<section class="page" id="videos">
- <div class="section-head"><h2>ویدئوها ▶</h2></div><div id="videoFeed"></div>
-</section>
-<section class="page" id="messages">
- <div class="section-head"><h2>پیام‌ها</h2></div>
- <div class="panel"><input class="field" id="messageTo" placeholder="نام مخاطب"><input class="field" id="messageText" placeholder="پیام خود را بنویسید"><button class="gold-button" onclick="sendMessage()">ارسال پیام</button></div>
- <div id="messageFeed"></div>
-</section>
-<section class="page" id="profile">
- <div class="panel">
-  <h2>ویرایش پروفایل 👑</h2><img class="avatar" id="profileAvatar" alt="پروفایل">
-  <input class="field" id="editName" placeholder="نام نمایشی"><input class="field" id="editHandle" placeholder="نام کاربری"><textarea id="editBio" placeholder="درباره من"></textarea>
-  <label class="file-label">انتخاب عکس پروفایل<input id="avatarFile" type="file" accept="image/*"></label>
-  <button class="gold-button" onclick="saveProfile()">ذخیره تغییرات</button>
- </div>
- <div class="section-head"><h2>پست‌های من</h2></div><div class="gallery" id="myGallery"></div>
-</section>
-<section class="page" id="notifications"><div class="section-head"><h2>اعلان‌ها ♟</h2></div><div id="noticeFeed"></div></section>
-<section class="page" id="search"><div class="section-head"><h2>جستجو</h2></div><input class="field" id="searchInput" placeholder="جستجوی پست یا کاربر..." oninput="renderSearch()"><div id="searchFeed"></div></section>
-<section class="page" id="menu"><div class="panel"><h2>منوی هزاره‌جات</h2><button class="gold-button" onclick="showPage('home')">خانه</button> <button class="gold-button" onclick="showPage('explore')">اکسپلور</button> <button class="gold-button" onclick="showPage('profile')">پروفایل</button> <button class="gold-button" onclick="showPage('messages')">پیام‌ها</button></div></section>
-<section class="page" id="vip"><div class="panel" style="text-align:center"><div style="font-size:60px;color:var(--gold)">♛</div><h2>باشگاه طلایی هزاره‌جات</h2><p>سرزمین افتخار و اتحاد</p><small>بخش ویژه جامعه هزاره‌جات</small></div></section>
-</main>
-<nav class="bottom-nav">
- <button class="active" data-nav="home" onclick="showPage('home')"><i>⌂</i>خانه</button>
- <button data-nav="explore" onclick="showPage('explore')"><i>♨</i>اکسپلور</button>
- <button data-nav="videos" onclick="showPage('videos')"><i>▶</i>ویدئوها</button>
- <button data-nav="messages" onclick="showPage('messages')"><i>▣</i>پیام‌ها</button>
- <button data-nav="profile" onclick="showPage('profile')"><i>♟</i>پروفایل</button>
-</nav>
 </div>
-<div class="modal" id="postModal"><div class="modal-box"><div class="modal-head"><h3>انتشار پست جدید</h3><button onclick="closeModal('postModal')">×</button></div><textarea id="postText" placeholder="چه چیزی در ذهنته؟"></textarea><label class="file-label">انتخاب عکس یا ویدئو<input id="postFile" type="file" accept="image/*,video/*"></label><button class="gold-button" style="width:100%" onclick="publishPost()">انتشار در هزاره‌جات</button></div></div>
-<div class="modal" id="storyModal"><div class="modal-box"><div class="modal-head"><h3>استوری جدید</h3><button onclick="closeModal('storyModal')">×</button></div><label class="file-label">انتخاب عکس یا ویدئو<input id="storyFile" type="file" accept="image/*,video/*"></label><button class="gold-button" style="width:100%" onclick="publishStory()">انتشار استوری</button></div></div>
-<div class="modal" id="storyViewer"><div class="modal-box"><div class="modal-head"><h3>استوری</h3><button onclick="closeModal('storyViewer')">×</button></div><div id="storyViewerBody"></div></div></div>
+
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="logo">H</div><div><h1>هزاره‌جات</h1><small>HAZARA JAT</small></div></div>
+  <div style="display:flex;gap:8px">
+   <button class="iconbtn" onclick="showPage('notifications')">♧</button>
+   <button class="iconbtn" onclick="showPage('search')">⌕</button>
+  </div>
+ </header>
+
+ <main>
+  <section class="page active" id="home">
+   <div class="hero"><div class="hero-content"><h2>سرزمین افتخار ما</h2><p>فرهنگ، دوستی و صدای جامعه هزاره‌جات<br>اینجا خانه همه ماست.</p></div></div>
+   <div class="section-title"><strong>استوری‌ها</strong><span>لحظه‌های تازه</span></div>
+   <div class="stories" id="stories"></div>
+   <div class="quickpost glass">
+    <img class="avatar" id="quickAvatar" src="">
+    <input placeholder="چه چیزی در ذهن داری؟" onclick="openModal('postModal')">
+    <button class="goldbtn" onclick="openModal('postModal')">＋</button>
+   </div>
+   <div class="section-title"><strong>آخرین پست‌ها</strong><span>فید اجتماعی</span></div>
+   <div id="feed"></div>
+  </section>
+
+  <section class="page" id="explore">
+   <div class="section-title"><strong>اکسپلور هزاره‌جات</strong><span>کشف محتوا</span></div>
+   <div class="searchbar"><input id="exploreInput" class="field" placeholder="جستجوی پست یا کاربر..." oninput="renderExplore()"></div>
+   <div id="exploreFeed"></div>
+  </section>
+
+  <section class="page" id="videos">
+   <div class="section-title"><strong>ویدئوها</strong><span>ویدئوهای منتشرشده</span></div>
+   <div id="videoFeed"></div>
+  </section>
+
+  <section class="page" id="messages">
+   <div class="section-title"><strong>پیام‌ها</strong><span>گفت‌وگوهای محلی</span></div>
+   <div id="chatList"></div>
+  </section>
+
+  <section class="page" id="profile">
+   <div class="panel glass">
+    <div class="profile-cover"></div>
+    <div class="profile-main">
+     <img class="avatar" id="profileAvatar" src="">
+     <h2 id="profileName">کاربر هزاره‌جات</h2>
+     <p id="profileBio">به خانواده هزاره‌جات خوش آمدید</p>
+    </div>
+    <div class="stats">
+     <div><strong id="postCount">0</strong><small>پست‌ها</small></div>
+     <div><strong id="followerCount">0</strong><small>دنبال‌کننده</small></div>
+     <div><strong id="followingCount">0</strong><small>دنبال‌شونده</small></div>
+    </div>
+    <button class="outlinebtn" style="width:100%" onclick="editProfile()">ویرایش پروفایل ✎</button>
+    <button class="outlinebtn" style="width:100%;margin-top:8px" onclick="showSaved()">پست‌های ذخیره‌شده ♡</button>
+    <button class="outlinebtn" style="width:100%;margin-top:8px" onclick="logoutUser()">خروج از حساب</button>
+   </div>
+   <div class="section-title"><strong>پست‌های من</strong></div>
+   <div class="gridposts" id="myPosts"></div>
+  </section>
+
+  <section class="page" id="notifications">
+   <div class="section-title"><strong>اعلان‌ها</strong></div>
+   <div class="panel glass" id="notificationList"></div>
+  </section>
+
+  <section class="page" id="search">
+   <div class="section-title"><strong>جستجو</strong></div>
+   <div class="searchbar"><input id="searchInput" class="field" placeholder="نام کاربر یا متن پست..." oninput="renderSearch()"></div>
+   <div id="searchResults"></div>
+  </section>
+
+  <section class="page" id="menu">
+   <div class="panel glass">
+    <h3 style="color:var(--gold)">منوی هزاره‌جات</h3>
+    <button class="outlinebtn" style="width:100%;margin:5px 0" onclick="showPage('profile')">پروفایل من</button>
+    <button class="outlinebtn" style="width:100%;margin:5px 0" onclick="showPage('notifications')">اعلان‌ها</button>
+    <button class="outlinebtn" style="width:100%;margin:5px 0" onclick="showPage('messages')">پیام‌ها</button>
+    <p class="muted">HAZARA JAT — نسخه محلی</p>
+   </div>
+  </section>
+ </main>
+</div>
+
+<nav class="bottomnav">
+ <button class="navitem active" data-page="home" onclick="showPage('home')"><b>⌂</b>خانه</button>
+ <button class="navitem" data-page="explore" onclick="showPage('explore')"><b>⌕</b>اکسپلور</button>
+ <button class="navitem" data-page="videos" onclick="showPage('videos')"><b>▷</b>ویدئوها</button>
+ <button class="navitem" data-page="messages" onclick="showPage('messages')"><b>✉</b>پیام‌ها</button>
+ <button class="navitem" data-page="profile" onclick="showPage('profile')"><b>♙</b>پروفایل</button>
+</nav>
+
+<div class="modal" id="postModal">
+ <div class="modalbox">
+  <div class="modalhead"><strong>ایجاد پست جدید</strong><button class="close" onclick="closeModal('postModal')">✕</button></div>
+  <textarea class="field" id="postCaption" placeholder="متن پست خود را بنویس..."></textarea>
+  <label class="muted">انتخاب عکس یا ویدئو</label>
+  <input class="field" type="file" id="postFile" accept="image/*,video/*">
+  <button class="goldbtn" style="width:100%;margin-top:10px" onclick="publishPost()">انتشار پست</button>
+ </div>
+</div>
+
+<div class="modal" id="storyModal">
+ <div class="modalbox">
+  <div class="modalhead"><strong>استوری جدید</strong><button class="close" onclick="closeModal('storyModal')">✕</button></div>
+  <input class="field" type="file" id="storyFile" accept="image/*,video/*">
+  <button class="goldbtn" style="width:100%" onclick="publishStory()">انتشار استوری</button>
+ </div>
+</div>
+
+<div class="modal" id="editModal">
+ <div class="modalbox">
+  <div class="modalhead"><strong>ویرایش پروفایل</strong><button class="close" onclick="closeModal('editModal')">✕</button></div>
+  <input class="field" id="editName" placeholder="نام نمایشی">
+  <textarea class="field" id="editBio" placeholder="درباره من"></textarea>
+  <input class="field" type="file" id="avatarFile" accept="image/*">
+  <button class="goldbtn" style="width:100%" onclick="saveProfile()">ذخیره تغییرات</button>
+ </div>
+</div>
+
+<div class="modal" id="commentModal">
+ <div class="modalbox">
+  <div class="modalhead"><strong>نظرات پست</strong><button class="close" onclick="closeModal('commentModal')">✕</button></div>
+  <div id="commentList"></div>
+  <input class="field" id="commentInput" placeholder="نظر خود را بنویس...">
+  <button class="goldbtn" style="width:100%" onclick="sendComment()">ارسال نظر</button>
+ </div>
+</div>
+
+<div class="modal" id="chatModal">
+ <div class="modalbox">
+  <div class="modalhead"><strong id="chatTitle">گفت‌وگو</strong><button class="close" onclick="closeModal('chatModal')">✕</button></div>
+  <div class="chatbox" id="chatMessages"></div>
+  <div class="chatinput"><input class="field" id="chatInput" placeholder="پیام بنویس..."><button class="goldbtn" onclick="sendMessage()">ارسال</button></div>
+ </div>
+</div>
+
+<div class="story-view" id="storyViewer">
+ <div class="storytop"><strong id="storyOwner">استوری</strong><button class="close" onclick="closeStory()">✕</button></div>
+ <div id="storyMedia"></div>
+ <p class="muted">استوری پس از ۲۴ ساعت حذف می‌شود.</p>
+</div>
+
 <div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DB_NAME='HAZARA_JAT_DB';
+let db;
+let currentChat=null;
+let currentComment=null;
+let objectUrls={};
+let state={
+ users:[],posts:[],stories:[],messages:[],notifications:[],
+ following:[],saved:[],session:null,profile:null
+};
+
+const placeholder='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(
+'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="100%" height="100%" fill="#151b29"/><text x="50%" y="55%" fill="#ffd36e" font-size="65" text-anchor="middle" font-family="Arial">H</text></svg>'
+);
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){
+ const t=$('toast');t.textContent=msg;t.style.display='block';
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600);
+}
+function save(){localStorage.setItem('hazara_state',JSON.stringify(state))}
+function load(){
+ try{const x=JSON.parse(localStorage.getItem('hazara_state'));if(x)state={...state,...x}}catch(e){}
+}
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('assets'))req.result.createObjectStore('assets')};
+  req.onsuccess=()=>{db=req.result;resolve(db)};
+  req.onerror=()=>reject(req.error);
+ });
+}
+function putAsset(id,blob){
+ return new Promise((resolve,reject)=>{
+  if(!db){reject(new Error('ذخیره‌سازی در دسترس نیست'));return}
+  const tx=db.transaction('assets','readwrite');tx.objectStore('assets').put(blob,id);
+  tx.oncomplete=()=>resolve(id);tx.onerror=()=>reject(tx.error);
+ });
+}
+function getAsset(id){
+ return new Promise(resolve=>{
+  if(!db||!id){resolve(null);return}
+  const req=db.transaction('assets').objectStore('assets').get(id);
+  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>resolve(null);
+ });
+}
+async function mediaURL(id){
+ if(!id)return placeholder;
+ if(objectUrls[id])return objectUrls[id];
+ const blob=await getAsset(id);
+ if(!blob)return placeholder;
+ objectUrls[id]=URL.createObjectURL(blob);
+ return objectUrls[id];
+}
+async function fileToAsset(file){
+ if(!file)return null;
+ if(file.size>15*1024*1024)throw new Error('حجم فایل باید کمتر از ۱۵ مگابایت باشد.');
+ const id=uid();await putAsset(id,file);return id;
+}
+function me(){return state.users.find(u=>u.id===state.session)}
+function userById(id){return state.users.find(u=>u.id===id)||{id,name:'کاربر',avatar:null,bio:''}}
+function myAvatar(){return me()?.avatarURL||placeholder}
+function notify(text){
+ state.notifications.unshift({id:uid(),text,time:Date.now()});save();renderNotifications();
+}
+
+function loginUser(){
+ const phone=$('phone').value.trim();
+ const name=$('displayName').value.trim();
+ if(phone.length<5){toast('شماره تلفن را درست وارد کن');return}
+ let u=state.users.find(x=>x.phone===phone);
+ if(!u){
+  u={id:uid(),phone,name:name||'کاربر هزاره‌جات',bio:'به خانواده هزاره‌جات خوش آمدم',avatar:null,avatarURL:placeholder};
+  state.users.push(u);
+ }else if(name){u.name=name}
+ state.session=u.id;state.profile=u.id;save();
+ $('login').classList.add('hidden');renderAll();toast('با موفقیت وارد شدی');
+}
+function logoutUser(){
+ state.session=null;save();$('login').classList.remove('hidden');
+ $('phone').value='';$('displayName').value='';toast('از حساب خارج شدی');
+}
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id)?.classList.add('active');
+ document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='explore')renderExplore();
+ if(id==='videos')renderVideos();
+ if(id==='messages')renderChats();
+ if(id==='profile')renderProfile();
+ if(id==='notifications')renderNotifications();
+ if(id==='search')renderSearch();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+
+function renderAll(){
+ renderStories();renderFeed();renderProfile();renderNotifications();renderChats();
+ $('quickAvatar').src=myAvatar();
+}
+async function renderStories(){
+ const box=$('stories');
+ const active=state.stories.filter(s=>Date.now()-s.time<86400000);
+ box.innerHTML=`<div class="story" onclick="openModal('storyModal')"><div class="story-ring addstory">＋</div><label>استوری من</label></div>`;
+ for(const s of active){
+  const u=userById(s.user);
+  const url=await mediaURL(s.media);
+  box.insertAdjacentHTML('beforeend',`<div class="story" onclick="viewStory('${s.id}')"><div class="story-ring"><img src="${url}"></div><label>${escapeHTML(u.name)}</label></div>`);
+ }
+ state.stories=active;save();
+}
+function postHTML(p){
+ const u=userById(p.user);
+ const liked=(p.likes||[]).includes(state.session);
+ const saved=state.saved.includes(p.id);
+ return `<article class="post glass" id="post-${p.id}">
+ <div class="post-head"><img class="avatar" src="${u.avatarURL||placeholder}">
+ <div class="post-user"><strong>${escapeHTML(u.name)}</strong><small>${new Date(p.time).toLocaleString('fa-IR')}</small></div>
+ ${p.user===state.session?`<button class="iconbtn" onclick="deletePost('${p.id}')">⋯</button>`:`<button class="outlinebtn" onclick="followUser('${u.id}')">${state.following.includes(u.id)?'دنبال‌شده':'دنبال‌کردن'}</button>`}
+ </div>
+ <div id="media-${p.id}"></div>
+ ${p.caption?`<div class="post-caption">${escapeHTML(p.caption)}</div>`:''}
+ <div class="post-actions">
+ <button class="action ${liked?'liked':''}" onclick="toggleLike('${p.id}')">${liked?'♥':'♡'} ${(p.likes||[]).length} پسند</button>
+ <button class="action" onclick="openComments('${p.id}')">▢ ${(p.comments||[]).length} نظر</button>
+ <button class="action ${saved?'saved':''}" onclick="toggleSave('${p.id}')">${saved?'★':'☆'} ذخیره</button>
+ <button class="action" onclick="sharePost('${p.id}')">↗ اشتراک</button>
+ </div></article>`;
+}
+async function renderPostMedia(p){
+ const box=$('media-'+p.id);if(!box)return;
+ if(!p.media)return;
+ const url=await mediaURL(p.media);
+ box.innerHTML=p.type==='video'?`<video class="post-media" src="${url}" controls playsinline></video>`:`<img class="post-media" src="${url}" loading="lazy">`;
+}
+function renderFeed(){
+ const box=$('feed');
+ const posts=[...state.posts].sort((a,b)=>b.time-a.time);
+ box.innerHTML=posts.length?posts.map(postHTML).join(''):'<div class="empty">هنوز پستی منتشر نشده است.<br>اولین پست را تو منتشر کن ✨</div>';
+ posts.forEach(renderPostMedia);
+}
+function renderExplore(){
+ const q=($('exploreInput')?.value||'').toLowerCase();
+ const posts=[...state.posts].sort((a,b)=>b.time-a.time).filter(p=>(p.caption||'').toLowerCase().includes(q)||userById(p.user).name.toLowerCase().includes(q));
+ $('exploreFeed').innerHTML=posts.length?posts.map(postHTML).join(''):'<div class="empty">محتوایی پیدا نشد.</div>';
+ posts.forEach(renderPostMedia);
+}
+function renderVideos(){
+ const posts=state.posts.filter(p=>p.type==='video').sort((a,b)=>b.time-a.time);
+ $('videoFeed').innerHTML=posts.length?posts.map(postHTML).join(''):'<div class="empty">هنوز ویدئویی منتشر نشده است.</div>';
+ posts.forEach(renderPostMedia);
+}
+function renderProfile(){
+ const u=me();if(!u)return;
+ $('profileName').textContent=u.name;
+ $('profileBio').textContent=u.bio||'';
+ $('profileAvatar').src=u.avatarURL||placeholder;
+ $('quickAvatar').src=u.avatarURL||placeholder;
+ const mine=state.posts.filter(p=>p.user===u.id);
+ $('postCount').textContent=mine.length;
+ $('followerCount').textContent=state.users.filter(x=>(x.followers||[]).includes(u.id)).length;
+ $('followingCount').textContent=state.following.length;
+ $('myPosts').innerHTML=mine.map(p=>`<div onclick="showPage('home');setTimeout(()=>document.getElementById('post-${p.id}')?.scrollIntoView(),100)"><img src="${p.mediaURL||placeholder}"></div>`).join('');
+}
+function editProfile(){
+ const u=me();$('editName').value=u.name;$('editBio').value=u.bio||'';openModal('editModal');
+}
+async function saveProfile(){
+ const u=me();if(!u)return;
+ u.name=$('editName').value.trim()||u.name;u.bio=$('editBio').value.trim();
+ const file=$('avatarFile').files[0];
+ if(file){if(!file.type.startsWith('image/')){toast('برای عکس پروفایل تصویر انتخاب کن');return}
+  try{u.avatar=await fileToAsset(file);u.avatarURL=await mediaURL(u.avatar)}catch(e){toast(e.message);return}
+ }
+ save();closeModal('editModal');renderAll();toast('پروفایل ذخیره شد');
+}
+async function publishPost(){
+ const caption=$('postCaption').value.trim(),file=$('postFile').files[0];
+ if(!caption&&!file){toast('متن یا فایل انتخاب کن');return}
+ try{
+  const media=file?await fileToAsset(file):null;
+  state.posts.unshift({id:uid(),user:state.session,caption,media,type:file?.type.startsWith('video/')?'video':'image',time:Date.now(),likes:[],comments:[]});
+  save();$('postCaption').value='';$('postFile').value='';closeModal('postModal');renderAll();toast('پست منتشر شد');
+ }catch(e){toast(e.message)}
+}
+async function publishStory(){
+ const file=$('storyFile').files[0];
+ if(!file){toast('یک عکس یا ویدئو انتخاب کن');return}
+ try{
+  const media=await fileToAsset(file);
+  state.stories.unshift({id:uid(),user:state.session,media,type:file.type.startsWith('video/')?'video':'image',time:Date.now()});
+  save();closeModal('storyModal');renderStories();toast('استوری منتشر شد');
+ }catch(e){toast(e.message)}
+}
+async function viewStory(id){
+ const s=state.stories.find(x=>x.id===id);if(!s)return;
+ $('storyOwner').textContent=userById(s.user).name;
+ const url=await mediaURL(s.media);
+ $('storyMedia').innerHTML=s.type==='video'?`<video src="${url}" controls autoplay playsinline style="max-width:100%;max-height:78vh"></video>`:`<img src="${url}">`;
+ $('storyViewer').classList.add('open');
+}
+function closeStory(){$('storyViewer').classList.remove('open');$('storyMedia').innerHTML=''}
+function toggleLike(id){
+ const p=state.posts.find(x=>x.id===id);if(!p)return;
+ p.likes=p.likes||[];
+ const i=p.likes.indexOf(state.session);
+ if(i>=0)p.likes.splice(i,1);else{p.likes.push(state.session);if(p.user!==state.session)notify('یک نفر پست شما را پسندید.')}
+ save();renderFeed();renderExplore();renderVideos();
+}
+function toggleSave(id){
+ const i=state.saved.indexOf(id);
+ if(i>=0)state.saved.splice(i,1);else state.saved.push(id);
+ save();renderFeed();renderExplore();toast(i>=0?'از ذخیره‌ها حذف شد':'پست ذخیره شد');
+}
+function showSaved(){
+ const posts=state.posts.filter(p=>state.saved.includes(p.id));
+ $('feed').innerHTML=posts.length?posts.map(postHTML).join(''):'<div class="empty">پست ذخیره‌شده‌ای نداری.</div>';
+ posts.forEach(renderPostMedia);showPage('home');
+}
+function openComments(id){
+ currentComment=id;const p=state.posts.find(x=>x.id===id);
+ $('commentList').innerHTML=(p.comments||[]).map(c=>`<div class="userrow"><div class="details"><strong>${escapeHTML(userById(c.user).name)}</strong><small>${escapeHTML(c.text)}</small></div></div>`).join('')||'<p class="muted">هنوز نظری ثبت نشده است.</p>';
+ openModal('commentModal');
+}
+function sendComment(){
+ const text=$('commentInput').value.trim();if(!text||!currentComment)return;
+ const p=state.posts.find(x=>x.id===currentComment);p.comments=p.comments||[];
+ p.comments.push({user:state.session,text,time:Date.now()});
+ if(p.user!==state.session)notify('یک نظر جدید برای پست شما ثبت شد.');
+ $('commentInput').value='';save();openComments(currentComment);renderFeed();
+}
+function deletePost(id){
+ if(!confirm('این پست حذف شود؟'))return;
+ state.posts=state.posts.filter(p=>p.id!==id);state.saved=state.saved.filter(x=>x!==id);save();renderAll();toast('پست حذف شد');
+}
+function followUser(id){
+ if(id===state.session)return;
+ const i=state.following.indexOf(id);
+ if(i>=0)state.following.splice(i,1);
+ else{
+  state.following.push(id);
+  const u=userById(id);u.followers=u.followers||[];if(!u.followers.includes(state.session))u.followers.push(state.session);
+  notify('شما یک کاربر را دنبال کردید.');
+ }
+ save();renderProfile();renderExplore();renderFeed();
+}
+function sharePost(id){
+ const url=location.href.split('#')[0]+'#post-'+id;
+ if(navigator.share)navigator.share({title:'HAZARA JAT',text:'این پست را ببین',url}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast('آدرس کپی شد')).catch(()=>toast('اشتراک‌گذاری در دسترس نیست'));
+ else toast('اشتراک‌گذاری در دسترس نیست');
+}
+function renderNotifications(){
+ $('notificationList').innerHTML=state.notifications.length?state.notifications.map(n=>`<div class="userrow"><div class="details"><strong>${escapeHTML(n.text)}</strong><small>${new Date(n.time).toLocaleString('fa-IR')}</small></div></div>`).join(''):'<div class="empty">اعلان جدیدی نداری.</div>';
+}
+function renderSearch(){
+ const q=($('searchInput')?.value||'').toLowerCase();
+ const users=state.users.filter(u=>u.name.toLowerCase().includes(q));
+ const posts=state.posts.filter(p=>(p.caption||'').toLowerCase().includes(q));
+ $('searchResults').innerHTML=users.map(u=>`<div class="userrow"><img class="avatar" src="${u.avatarURL||placeholder}"><div class="details"><strong>${escapeHTML(u.name)}</strong><small>${escapeHTML(u.bio||'')}</small></div>${u.id!==state.session?`<button class="outlinebtn" onclick="followUser('${u.id}')">${state.following.includes(u.id)?'دنبال‌شده':'دنبال‌کردن'}</button>`:'<span class="muted">شما</span>'}</div>`).join('')+posts.map(postHTML).join('');
+ posts.forEach(renderPostMedia);
+}
+function renderChats(){
+ const peers=[...new Set(state.messages.map(m=>m.from===state.session?m.to:m.from))];
+ $('chatList').innerHTML=peers.length?peers.map(id=>`<div class="chatrow" onclick="openChat('${id}')"><img class="avatar" src="${userById(id).avatarURL||placeholder}"><div class="details"><strong>${escapeHTML(userById(id).name)}</strong><small>برای دیدن پیام‌ها لمس کن</small></div>›</div>`).join(''):'<div class="empty">هنوز گفت‌وگویی نداری.<br>برای شروع، از جستجو یک حساب محلی انتخاب کن.</div>';
+}
+function openChat(id){
+ currentChat=id;$('chatTitle').textContent=userById(id).name;renderChatMessages();openModal('chatModal');
+}
+function renderChatMessages(){
+ const msgs=state.messages.filter(m=>(m.from===state.session&&m.to===currentChat)||(m.to===state.session&&m.from===currentChat));
+ $('chatMessages').innerHTML=msgs.map(m=>`<div class="bubble ${m.from===state.session?'mine':''}">${escapeHTML(m.text)}</div>`).join('')||'<div class="empty">اولین پیام را بفرست.</div>';
+ $('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+}
+function sendMessage(){
+ const text=$('chatInput').value.trim();if(!text||!currentChat)return;
+ state.messages.push({id:uid(),from:state.session,to:currentChat,text,time:Date.now()});
+ $('chatInput').value='';save();renderChatMessages();renderChats();
+ if(currentChat!==state.session)notify('پیام شما ذخیره شد.');
+}
+function seed(){
+ if(state.users.length)return;
+ const demo=[
+ {id:'demo1',phone:'demo1',name:'صدای هزاره',bio:'فرهنگ و هویت هزاره‌جات',avatarURL:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150'},
+ {id:'demo2',phone:'demo2',name:'دوست طبیعت',bio:'عاشق کوهستان و طبیعت',avatarURL:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'},
+ {id:'demo3',phone:'demo3',name:'هنر هزاره',bio:'هنر و ادبیات',avatarURL:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150'}
+ ];
+ state.users.push(...demo);
+ save();
+}
+async function init(){
+ load();
+ try{await openDB()}catch(e){console.warn('IndexedDB unavailable',e)}
+ seed();
+ if(state.session&&me())$('login').classList.add('hidden');
+ else $('login').classList.remove('hidden');
+ renderAll();
+}
+init();
+</script>
+</body>
+</html>
