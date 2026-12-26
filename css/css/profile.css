@@ -1,0 +1,225 @@
+
+/* =====================================
+   HAZARA JAT
+   PROFILE STYLE - VERSION 1
+===================================== */
+
+.profile-page {
+  padding: 18px 14px 30px;
+  direction: rtl;
+}
+
+.profile-cover {
+  height: 175px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px;
+  border: 1px solid rgba(232,189,112,.35);
+  background:
+    linear-gradient(0deg,#08090de8,transparent),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85') center/cover;
+}
+
+.profile-cover-title {
+  position: absolute;
+  bottom: 15px;
+  right: 17px;
+  color: #ffdc98;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.profile-main {
+  position: relative;
+  margin-top: -35px;
+  padding: 48px 17px 18px;
+  border: 1px solid rgba(255,215,145,.15);
+  border-radius: 22px;
+  background: linear-gradient(145deg,#20202a,#11141d);
+}
+
+.profile-avatar {
+  position: absolute;
+  top: -38px;
+  right: 18px;
+  width: 82px;
+  height: 82px;
+  border: 3px solid #f6cb75;
+  border-radius: 50%;
+  padding: 3px;
+  background: #11141d;
+  object-fit: cover;
+  box-shadow: 0 0 22px #e9ae4b55;
+}
+
+.profile-name {
+  margin: 0;
+  color: #f6cb75;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.profile-username {
+  display: block;
+  margin-top: 4px;
+  color: #999eaa;
+  font-size: 11px;
+  direction: ltr;
+  text-align: right;
+}
+
+.profile-bio {
+  margin-top: 13px;
+  color: #d3d0c8;
+  font-size: 12px;
+  line-height: 2;
+  white-space: pre-wrap;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.profile-actions button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-edit-button {
+  border: 0;
+  background: linear-gradient(130deg,#f5d28d,#b77d31);
+  color: #211608;
+}
+
+.profile-logout-button {
+  border: 1px solid rgba(255,255,255,.15);
+  background: #ffffff08;
+  color: #eee;
+}
+
+.profile-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.profile-stat-box {
+  padding: 13px 5px;
+  text-align: center;
+  border: 1px solid rgba(255,215,145,.12);
+  border-radius: 14px;
+  background: #ffffff06;
+}
+
+.profile-stat-box strong {
+  display: block;
+  color: #f6cb75;
+  font-size: 17px;
+}
+
+.profile-stat-box span {
+  color: #999eaa;
+  font-size: 10px;
+}
+
+.profile-content-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 12px;
+}
+
+.profile-content-tab {
+  flex: 1;
+  padding: 11px 5px;
+  border: 1px solid rgba(255,215,145,.14);
+  border-radius: 12px;
+  background: #ffffff06;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.profile-content-tab.active {
+  background: #d9a64a1c;
+  color: #f6cb75;
+  border-color: #f6cb7560;
+}
+
+.profile-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 5px;
+}
+
+.profile-post-item {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #20232d;
+}
+
+.profile-post-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-empty {
+  padding: 28px 15px;
+  text-align: center;
+  color: #999eaa;
+  font-size: 12px;
+  line-height: 2;
+  border: 1px solid rgba(255,215,145,.12);
+  border-radius: 16px;
+  background: #ffffff05;
+}
+
+.profile-empty strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #f6cb75;
+  font-size: 14px;
+}
+
+.profile-edit-form {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-edit-form input,
+.profile-edit-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: #090c13;
+  border: 1px solid rgba(255,255,255,.15);
+  color: #fff;
+  outline: none;
+  font-size: 12px;
+}
+
+.profile-edit-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.profile-edit-form input:focus,
+.profile-edit-form textarea:focus {
+  border-color: #f6cb75;
+}
+
+@media (max-width:380px) {
+  .profile-cover {
+    height: 145px;
+  }
+
+  .profile-stat-box strong {
+    font-size: 15px;
+  }
+}
