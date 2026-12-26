@@ -372,7 +372,107 @@ button:active{transform:scale(.97)}
 .nav-icon{font-size:21px;line-height:1.2}
 .nav-item.active{color:var(--gold)}
 .nav-item.active .nav-icon{filter:drop-shadow(0 0 7px #edbd65)}
-.create-nav{
+.create-nav{<!-- HAZARA JAT AUTH SCREEN -->
+<div id="authScreen" class="auth-screen">
+ <div class="auth-card">
+
+  <div class="auth-logo">H</div>
+  <h2 class="auth-title">HAZARA JAT</h2>
+  <p class="auth-subtitle">با هم، قوی‌تر ✦</p>
+
+  <div class="auth-tabs">
+   <button id="loginTab" class="auth-tab active"
+    onclick="switchAuthMode('login')">ورود</button>
+
+   <button id="registerTab" class="auth-tab"
+    onclick="switchAuthMode('register')">ثبت‌نام</button>
+  </div>
+
+  <form id="authForm" onsubmit="handleAuth(event)">
+
+   <div id="nameField" class="auth-field hidden">
+    <label>نام کامل</label>
+    <input id="authFullName" class="auth-input"
+     type="text" placeholder="نام و نام خانوادگی">
+   </div>
+
+   <div class="auth-field">
+    <label>ایمیل</label>
+    <input id="authEmail" class="auth-input"
+     type="email" placeholder="example@gmail.com"
+     autocomplete="email" required>
+   </div>
+
+   <div class="auth-field">
+    <label>رمز عبور</label>
+    <input id="authPassword" class="auth-input"
+     type="password" placeholder="حداقل ۶ کاراکتر"
+     autocomplete="current-password"
+     minlength="6" required>
+   </div>
+
+   <button id="authSubmit" class="auth-submit" type="submit">
+    ورود به حساب
+   </button>
+  </form>
+
+  <button id="forgotPasswordButton"
+   class="auth-secondary"
+   onclick="resetPassword()">
+   فراموشی رمز عبور؟
+  </button>
+
+  <div id="authMessage" class="auth-message"></div>
+
+  <button class="auth-back"
+   onclick="closeAuthScreen()">
+   بازگشت به صفحه اصلی
+  </button>
+
+ </div>
+</div>
+
+<!-- PROFILE EDIT MODAL -->
+<div id="profileEditModal" class="modal-backdrop">
+ <div class="modal">
+  <h3>ویرایش پروفایل من</h3>
+
+  <div class="auth-field">
+   <label>نام کامل</label>
+   <input id="editFullName" class="auth-input"
+    type="text" placeholder="نام کامل">
+  </div>
+
+  <div class="auth-field">
+   <label>نام کاربری</label>
+   <input id="editUsername" class="auth-input"
+    type="text" placeholder="username">
+  </div>
+
+  <div class="auth-field">
+   <label>درباره من</label>
+   <textarea id="editBio" class="auth-input"
+    rows="3" placeholder="درباره خودت بنویس"></textarea>
+  </div>
+
+  <div class="auth-field">
+   <label>تصویر پروفایل</label>
+   <input id="editAvatar" class="auth-input"
+    type="file" accept="image/*">
+  </div>
+
+  <div class="modal-actions">
+   <button class="primary" onclick="saveProfile()">
+    ذخیره تغییرات
+   </button>
+
+   <button class="cancel"
+    onclick="closeProfileEditor()">
+    بستن
+   </button>
+  </div>
+ </div>
+</div>
  width:47px;height:47px;border-radius:16px;
  background:linear-gradient(145deg,#ffe4a0,#b47b30);
  color:#211608;border:0;font-size:27px;
@@ -417,7 +517,7 @@ button:active{transform:scale(.97)}
  .post-image{height:350px}
 }
 </style>
-</head>
+</head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <body>
 <div class="app">
