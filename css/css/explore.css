@@ -1,0 +1,239 @@
+/* =====================================
+   HAZARA JAT - EXPLORE
+===================================== */
+
+#explorePage {
+    padding-bottom: 30px;
+}
+
+.explore-header {
+    margin-bottom: 20px;
+}
+
+.explore-header h2 {
+    color: #e8c75a;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.explore-header p {
+    margin-top: 6px;
+    color: #999;
+    font-size: 12px;
+}
+
+.explore-search-box {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.explore-search-box input {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 45px 12px 15px;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 15px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.045);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.explore-search-box input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.08);
+}
+
+.explore-search-box input::placeholder {
+    color: #888;
+}
+
+.explore-search-icon {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    color: #d4af37;
+    font-size: 19px;
+    pointer-events: none;
+}
+
+.explore-categories {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+    padding-bottom: 7px;
+    scrollbar-width: none;
+}
+
+.explore-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.explore-category {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #bbb;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.explore-category.active,
+.explore-category:hover {
+    border-color: #d4af37;
+    background: linear-gradient(135deg, #d4af37, #98751f);
+    color: #111;
+}
+
+.explore-section {
+    margin-bottom: 25px;
+}
+
+.explore-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 13px;
+}
+
+.explore-section-title h3 {
+    color: #e8c75a;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.explore-section-title a {
+    color: #aaa;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 125px;
+    gap: 5px;
+}
+
+.explore-grid-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background:
+        radial-gradient(circle at center, rgba(212,175,55,.2), transparent 60%),
+        #171a20;
+    cursor: pointer;
+}
+
+.explore-grid-item.large {
+    grid-row: span 2;
+}
+
+.explore-grid-item img,
+.explore-grid-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.explore-grid-item:hover img,
+.explore-grid-item:hover video {
+    transform: scale(1.07);
+}
+
+.explore-grid-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 9px;
+    background: linear-gradient(transparent 50%, rgba(0,0,0,.75));
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.explore-grid-stats {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.explore-trending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.explore-trending-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 14px;
+    background: rgba(255,255,255,.035);
+}
+
+.explore-trending-number {
+    display: grid;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(212,175,55,.12);
+    color: #e8c75a;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.explore-trending-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.explore-trending-info strong {
+    color: #eee;
+    font-size: 12px;
+}
+
+.explore-trending-info small {
+    color: #888;
+    font-size: 10px;
+}
+
+.explore-loading {
+    padding: 35px;
+    color: #999;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .explore-grid {
+        grid-auto-rows: 105px;
+        gap: 4px;
+    }
+
+    .explore-category {
+        padding: 8px 12px;
+    }
+}
+
+@media (min-width: 700px) {
+    .explore-grid {
+        grid-auto-rows: 165px;
+        gap: 8px;
+    }
+}
