@@ -164,3 +164,21 @@
         min-height: 54px;
     }
 }
+
+/* HAZARA JAT account settings additions */
+.settings-form{display:grid;gap:12px;margin-top:14px}
+.settings-form label{display:grid;gap:6px;color:#e8c75a;font-size:12px;font-weight:700}
+.settings-form input{width:100%;min-height:44px;padding:11px 13px;border:1px solid rgba(212,175,55,.22);border-radius:11px;background:#0d121b;color:#fff}
+.settings-save{min-height:44px;padding:10px 14px;border-radius:11px;background:linear-gradient(135deg,#f4d58a,#94702e);color:#17120a;font-weight:900}
+.settings-save:disabled{opacity:.55}
+.settings-account-info{padding:11px;border-radius:10px;background:#101722;color:#d7ad55;direction:rtl;overflow-wrap:anywhere;font-size:12px}
+.settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.settings-toggle span{display:grid;gap:4px}
+.settings-toggle strong{font-size:12px;color:#eee}
+.settings-toggle small,.settings-note{font-size:10px;line-height:1.8;color:#999}
+.settings-toggle input{width:20px;height:20px;accent-color:#d7ad55;flex-shrink:0}
+.settings-danger{padding:11px 16px;border:1px solid rgba(255,90,90,.4);border-radius:10px;background:rgba(255,70,70,.08);color:#ff8888;font-weight:800}
+.settings-message{min-height:24px;margin:12px 2px;font-size:12px;line-height:1.8}
+.settings-message[data-state="success"]{color:#65d69a}
+.settings-message[data-state="error"]{color:#ff8585}
+.auth-link-button{padding:3px 0!important;margin:0!important;background:transparent!important;color:#e8c75a!important;font-size:11px!important;text-align:right;text-decoration:underline}

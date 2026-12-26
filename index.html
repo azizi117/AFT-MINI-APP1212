@@ -59,7 +59,8 @@
         <form id="loginForm">
           <h2>خوش آمدید</h2>
           <input id="loginEmail" type="email" placeholder="ایمیل" required>
-          <input id="loginPassword" type="password" placeholder="رمز عبور" required>
+          <input id="loginPassword" type="password" placeholder="رمز عبور" autocomplete="current-password" required>
+          <button type="button" id="forgotPasswordButton" class="auth-link-button">فراموشی رمز عبور؟</button>
           <button type="submit">ورود به حساب</button>
         </form>
 
@@ -67,7 +68,8 @@
           <h2>ساخت حساب جدید</h2>
           <input id="registerName" type="text" placeholder="نام کامل" required>
           <input id="registerUsername" type="text" placeholder="نام کاربری" required>
-          <input id="registerEmail" type="email" placeholder="ایمیل" required>
+          <input id="registerEmail" type="email" placeholder="ایمیل" autocomplete="email" required>
+          <input id="registerPhone" type="tel" placeholder="شماره موبایل با کد کشور، مثل +447..." autocomplete="tel" required>
           <input id="registerPassword" type="password" placeholder="رمز عبور" required>
           <button type="submit">ایجاد حساب</button>
         </form>
@@ -93,6 +95,7 @@
         <div class="header-actions">
           <button type="button" data-page="notifications" aria-label="اعلان‌ها">♧</button>
           <button type="button" data-page="messages" aria-label="پیام‌ها">✉</button>
+          <button type="button" data-page="settings" aria-label="تنظیمات">⚙</button>
         </div>
       </header>
 
@@ -189,6 +192,48 @@
         <!-- Profile -->
         <section id="profilePage" class="page hidden">
           <div id="profileContent"></div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settingsPage" class="page hidden">
+          <div class="settings-header">
+            <h2>تنظیمات شخصی</h2>
+            <p>مدیریت حساب، امنیت، حریم خصوصی و اعلان‌ها</p>
+          </div>
+          <section class="settings-section">
+            <h3>اطلاعات حساب</h3>
+            <div id="settingsAccountInfo" class="settings-account-info">در حال دریافت اطلاعات حساب...</div>
+            <form id="settingsProfileForm" class="settings-form">
+              <label>نام کامل<input id="settingsFullName" type="text" maxlength="80" placeholder="نام شما"></label>
+              <label>نام کاربری<input id="settingsUsername" type="text" maxlength="30" placeholder="username"></label>
+              <label>شماره موبایل<input id="settingsPhone" type="tel" placeholder="+447..."></label>
+              <button class="settings-save" type="submit">ذخیره اطلاعات</button>
+            </form>
+          </section>
+          <section class="settings-section">
+            <h3>امنیت حساب</h3>
+            <form id="settingsEmailForm" class="settings-form">
+              <label>ایمیل جدید<input id="settingsEmail" type="email" autocomplete="email" required></label>
+              <button class="settings-save" type="submit">درخواست تغییر ایمیل</button>
+            </form>
+            <form id="settingsPasswordForm" class="settings-form">
+              <label>رمز عبور جدید<input id="settingsNewPassword" type="password" minlength="6" autocomplete="new-password" required></label>
+              <button class="settings-save" type="submit">تغییر رمز عبور</button>
+            </form>
+          </section>
+          <section class="settings-section">
+            <h3>حریم خصوصی و اعلان‌ها</h3>
+            <p class="settings-note">این گزینه‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند و به‌تنهایی دسترسی دیگران به اطلاعات را در سرور محدود نمی‌کنند.</p>
+            <label class="settings-toggle"><span><strong>اعلان‌های داخل برنامه</strong><small>نمایش اعلان‌ها در این دستگاه</small></span><input type="checkbox" data-preference="notifications" checked></label>
+            <label class="settings-toggle"><span><strong>پیش‌نمایش پیام‌ها</strong><small>نمایش متن پیام در اعلان‌ها</small></span><input type="checkbox" data-preference="messagePreview" checked></label>
+            <label class="settings-toggle"><span><strong>نمایش وضعیت آنلاین</strong><small>ترجیح نمایشی؛ هنوز در سرور اعمال نمی‌شود</small></span><input type="checkbox" data-preference="showOnline" checked></label>
+            <label class="settings-toggle"><span><strong>حساب خصوصی</strong><small>فعلاً فقط ذخیره ترجیح؛ قفل‌کردن حساب نیازمند سیاست دیتابیس است</small></span><input type="checkbox" data-preference="privateAccount"></label>
+          </section>
+          <section class="settings-section">
+            <h3>مدیریت حساب</h3>
+            <button type="button" id="settingsSignOut" class="settings-danger">خروج از حساب</button>
+          </section>
+          <p id="settingsMessage" class="settings-message" role="status" aria-live="polite"></p>
         </section>
 
         <!-- Groups -->

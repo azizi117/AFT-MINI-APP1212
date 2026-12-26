@@ -112,7 +112,10 @@ async function handleRegister(event) {
     const password =
         document.getElementById("registerPassword")?.value;
 
-    if (!fullName || !username || !email || !password) {
+    const phone =
+        document.getElementById("registerPhone")?.value.trim();
+
+    if (!fullName || !username || !email || !password || !phone) {
         showAuthMessage(form, "تمام فیلدها را تکمیل کنید.");
         return;
     }
@@ -125,7 +128,7 @@ async function handleRegister(event) {
         return;
     }
 
-    if (password.length < 6) {
+    if (!/^\\+?[0-9\\s().-]{7,20}$/.test(phone) || phone.replace(/\\D/g, "").length < 7) {\n        showAuthMessage(form, "شماره موبایل را با کد کشور وارد کنید؛ مانند +447...");\n        return;\n    }\n\n    if (password.length < 6) {
         showAuthMessage(
             form,
             "رمز عبور باید حداقل ۶ کاراکتر باشد."
@@ -182,7 +185,7 @@ export function initAuth() {
     const registerForm = document.getElementById("registerForm");
 
     loginForm?.addEventListener("submit", handleLogin);
-    registerForm?.addEventListener("submit", handleRegister);
+    registerForm?.addEventListener("submit", handleRegister);\n\n    document.getElementById("forgotPasswordButton")?.addEventListener("click", async () => {\n        const email = document.getElementById("loginEmail")?.value.trim();\n        if (!email) { showAuthMessage(loginForm, "ابتدا ایمیل خود را وارد کنید."); return; }\n        try {\n            const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: "https://azizi117.github.io/AFT-MINI-APP1212/" });\n            if (error) throw error;\n            showAuthMessage(loginForm, "اگر این ایمیل ثبت شده باشد، لینک بازیابی برای آن ارسال می‌شود.", "success");\n        } catch (error) { showAuthMessage(loginForm, error.message || "ارسال لینک بازیابی ناموفق بود."); }\n    });
 
     document.querySelectorAll("[data-auth-tab]").forEach(tab => {
         tab.addEventListener("click", () => {

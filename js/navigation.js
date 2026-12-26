@@ -11,7 +11,7 @@ const PAGE_IDS = {
     notifications: "notificationsPage",
     profile: "profilePage",
     groups: "groupsPage",
-    channels: "channelsPage"
+    channels: "channelsPage",\n    settings: "settingsPage"
 };
 
 let currentPage = "home";
