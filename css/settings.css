@@ -1,0 +1,166 @@
+/* =====================================
+   HAZARA JAT - SETTINGS
+===================================== */
+
+#settingsPage {
+    padding-bottom: 35px;
+}
+
+.settings-header {
+    margin-bottom: 22px;
+}
+
+.settings-header h2 {
+    color: #e8c75a;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.settings-header p {
+    margin-top: 7px;
+    color: #999;
+    font-size: 12px;
+}
+
+.settings-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.settings-section h3 {
+    margin-bottom: 14px;
+    color: #e8c75a;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+.settings-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.settings-item-info strong {
+    color: #eee;
+    font-size: 13px;
+}
+
+.settings-item-info small {
+    color: #999;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.settings-item button {
+    padding: 8px 13px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.08);
+    color: #e8c75a;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.settings-item button:hover {
+    background: rgba(212, 175, 55, 0.17);
+}
+
+.settings-switch {
+    position: relative;
+    width: 46px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.settings-switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.settings-switch span {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #343840;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.settings-switch span::before {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+    transition: 0.25s;
+}
+
+.settings-switch input:checked + span {
+    background: #b8952e;
+}
+
+.settings-switch input:checked + span::before {
+    transform: translateX(-21px);
+}
+
+.settings-danger-button {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid rgba(255, 75, 75, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 65, 65, 0.08);
+    color: #ff7777;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.settings-danger-button:hover {
+    background: rgba(255, 65, 65, 0.16);
+}
+
+.settings-version {
+    padding: 15px;
+    color: #777;
+    font-size: 11px;
+    text-align: center;
+}
+
+.settings-version strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #d4af37;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .settings-section {
+        padding: 12px;
+    }
+
+    .settings-item {
+        min-height: 54px;
+    }
+}

@@ -1,0 +1,138 @@
+/* =====================================
+   HAZARA JAT - NOTIFICATIONS
+===================================== */
+
+#notificationsPage {
+    padding-bottom: 25px;
+}
+
+#notificationsPage > h2 {
+    margin-bottom: 20px;
+    color: #e8c75a;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+#notificationsList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 82px;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.035);
+    transition: background 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    border-color: rgba(212, 175, 55, 0.35);
+    background: rgba(212, 175, 55, 0.055);
+}
+
+.notification-item.unread {
+    border-color: rgba(212, 175, 55, 0.22);
+    background: rgba(212, 175, 55, 0.075);
+}
+
+.notification-avatar {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.notification-avatar > img {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #c9a43a;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.notification-type-icon {
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+    display: grid;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    border: 2px solid #101216;
+    border-radius: 50%;
+    background: #22252c;
+    font-size: 12px;
+}
+
+.notification-content {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.notification-content p {
+    margin: 0;
+    color: #eee;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.notification-content time {
+    color: #929292;
+    font-size: 11px;
+}
+
+.notification-unread-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #d4af37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+}
+
+#notificationBadge {
+    display: inline-flex;
+    min-width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #d4af37;
+    color: #111;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+#notificationBadge[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .notification-item {
+        min-height: 75px;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .notification-avatar {
+        width: 46px;
+        height: 46px;
+    }
+
+    .notification-content p {
+        font-size: 12px;
+    }
+}
