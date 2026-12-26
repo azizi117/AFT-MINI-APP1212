@@ -10,6 +10,7 @@ const $ = id => document.getElementById(id);
 
 let postsLoading = false;
 let postsInitialized = false;
+let videoObserver = null;
 
 function notify(message, type = "info") {
     const container = $("toastContainer");
@@ -118,7 +119,7 @@ export async function createPost({
 
 /* CREATE POST CARD */
 function createPostCard(post, profile = null) {
-    const card = element("article", "post-card");
+    const card = element("article", `post-card${post.media_type === "video" ? " video-feed-card" : ""}`);
     card.dataset.postId = post.id;
 
     const header = element("div", "post-header");
@@ -182,10 +183,18 @@ function createPostCard(post, profile = null) {
         } else if (post.media_type === "video") {
             const video = document.createElement("video");
             video.src = post.media_url;
-            video.controls = true;
+            video.controls = false;
             video.playsInline = true;
             video.preload = "metadata";
+            video.autoplay = true;
+            video.muted = true;
+            video.loop = true;
             video.className = "post-video";
+            video.setAttribute("aria-label", "ویدیوی پست");
+            video.addEventListener("click", () => {
+                if (video.paused) video.play().catch(() => {});
+                else video.pause();
+            });
             mediaContainer.appendChild(video);
         }
 
@@ -249,7 +258,16 @@ function createPostCard(post, profile = null) {
         }
     });
 
-    footer.append(likeButton, commentButton, shareButton);
+    const soundButton = element("button", "post-action sound-button", "♪ صدا");
+    soundButton.type = "button";
+    soundButton.addEventListener("click", () => {
+        const video = card.querySelector("video");
+        if (!video) return;
+        video.muted = !video.muted;
+        soundButton.textContent = video.muted ? "♪ بی‌صدا" : "♫ صدا";
+    });
+
+    footer.append(likeButton, commentButton, shareButton, soundButton);
     card.append(header, content, footer);
 
     return card;
@@ -334,6 +352,8 @@ export async function loadPosts() {
             );
         }
 
+        setupVideoAutoplay(feed);
+
     } catch (error) {
         console.error("Posts loading error:", error);
 
@@ -350,6 +370,30 @@ export async function loadPosts() {
     } finally {
         postsLoading = false;
     }
+}
+
+/* TikTok-style playback: only the visible feed video plays */
+function setupVideoAutoplay(feed) {
+    const videos = [...feed.querySelectorAll(".video-feed-card video")];
+    if (videoObserver) videoObserver.disconnect();
+
+    if (!("IntersectionObserver" in window)) {
+        videos.forEach(video => video.play().catch(() => {}));
+        return;
+    }
+
+    videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const video = entry.target;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    }, { root: feed, threshold: [0, 0.65, 1] });
+
+    videos.forEach(video => videoObserver.observe(video));
 }
 
 /* INITIALIZE POSTS */
