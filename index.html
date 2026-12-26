@@ -239,5 +239,31 @@
   <!-- Application -->
   <script type="module" src="js/app.js"></script>
 
+  <script>
+    (function () {
+      var loading = document.getElementById("appLoading");
+      var errorText = "";
+      function report(message) {
+        errorText = String(message || "خطای ناشناخته");
+        if (loading) {
+          var p = loading.querySelector("p");
+          if (p) p.textContent = "خطا در اجرای برنامه: " + errorText;
+        }
+      }
+      window.addEventListener("error", function (event) {
+        report(event.message || (event.filename ? event.filename + ":" + event.lineno : "بارگذاری فایل ناموفق بود"));
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        var reason = event.reason;
+        report(reason && (reason.message || reason) || "خطا در ارتباط با سرویس");
+      });
+      window.setTimeout(function () {
+        if (loading && !loading.classList.contains("hidden")) {
+          report(errorText || "فایل‌های برنامه اجرا نشدند؛ اتصال اینترنت یا بارگذاری فایل‌ها را بررسی کنید.");
+        }
+      }, 12000);
+    })();
+  </script>
+
 </body>
 </html>
