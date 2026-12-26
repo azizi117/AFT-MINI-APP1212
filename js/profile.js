@@ -1,5 +1,6 @@
 import { supabase } from "./config.js";
 import { uploadMedia } from "./upload.js";
+import { startCall } from "./calls.js";
 
 let profileInitialized = false;
 let activeProfileUserId = null;
@@ -281,13 +282,19 @@ function renderProfileShell(profile, stats, posts, isOwner, userId) {
     } else {
         const follow = make("button", "profile-action-button profile-action-primary", "دنبال‌کردن");
         follow.type = "button";
-        const message = make("button", "profile-action-button", "پیام");
+        const message = make("button", "profile-action-button", "✉ پیام");
         message.type = "button";
         message.addEventListener("click", () => document.dispatchEvent(new CustomEvent("hazara:message-user", { detail: { userId } })));
-        actions.append(follow, message);
+        const audioCall = make("button", "profile-action-button profile-call-button", "☎ تماس صوتی");
+        audioCall.type = "button";
+        audioCall.addEventListener("click", () => startCall(userId, "audio").catch(error => showToast(error.message || "شروع تماس ممکن نشد.")));
+        const videoCall = make("button", "profile-action-button profile-call-button", "▣ تماس تصویری");
+        videoCall.type = "button";
+        videoCall.addEventListener("click", () => startCall(userId, "video").catch(error => showToast(error.message || "شروع تماس ممکن نشد.")));
+        actions.append(follow, message, audioCall, videoCall);
         (async () => {
             const { data: { user } } = await supabase.auth.getUser();
-            if (!user || user.id === userId) { follow.hidden = true; message.hidden = true; return; }
+            if (!user || user.id === userId) { follow.hidden = true; message.hidden = true; audioCall.hidden = true; videoCall.hidden = true; return; }
             let following = false;
             const { data } = await supabase.from("follows").select("id").eq("follower_id", user.id).eq("following_id", userId).maybeSingle();
             following = Boolean(data);

@@ -9,6 +9,7 @@ import { initLikes } from "./likes.js";
 import { initProfile } from "./profile.js?v=4d07ad5";
 import { initFollowButtons } from "./follow.js";
 import { initMessages } from "./messages.js";
+import { initCallSystem } from "./calls.js";
 import { initGroups } from "./groups.js";
 import { initChannels } from "./channels.js";
 import { initNotifications } from "./notifications.js";
@@ -29,6 +30,7 @@ const appModules = [
     ["profile", initProfile],
     ["follow", initFollowButtons],
     ["messages", initMessages],
+    ["calls", initCallSystem],
     ["groups", initGroups],
     ["channels", initChannels],
     ["notifications", initNotifications],
