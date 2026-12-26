@@ -290,7 +290,6 @@ async function toggleLike(postId){
  if(r.error)return alert(err(r.error));
  await refreshCurrent();
 }
-
 async function showComments(postId){
  const el=$("comments-"+postId);
  if(!el)return;
