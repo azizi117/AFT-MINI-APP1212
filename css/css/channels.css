@@ -1,0 +1,254 @@
+/* =====================================
+   HAZARA JAT - CHANNELS
+===================================== */
+
+#channelsPage {
+    padding-bottom: 25px;
+}
+
+.channels-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.channels-header h2 {
+    color: #e8c75a;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.channels-create-button {
+    padding: 10px 16px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 13px;
+    background: linear-gradient(135deg, #d4af37, #92701d);
+    color: #111;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.channels-create-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(212, 175, 55, 0.2);
+}
+
+.channels-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.channel-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 17px;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.02)
+    );
+    transition: 0.2s ease;
+}
+
+.channel-card:hover {
+    border-color: rgba(212, 175, 55, 0.45);
+    background: rgba(212, 175, 55, 0.055);
+}
+
+.channel-avatar {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    overflow: hidden;
+    place-items: center;
+    border: 2px solid #c9a43a;
+    border-radius: 17px;
+    background: #191811;
+    color: #e8c75a;
+    font-size: 27px;
+}
+
+.channel-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.channel-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.channel-info h3 {
+    overflow: hidden;
+    margin-bottom: 5px;
+    color: #f1d16a;
+    font-size: 14px;
+    font-weight: 900;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.channel-info p {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.8;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.channel-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 7px;
+    color: #aaa;
+    font-size: 10px;
+}
+
+.channel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.channel-actions button {
+    min-width: 75px;
+    padding: 8px 10px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.09);
+    color: #e8c75a;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.channel-actions button.primary {
+    background: linear-gradient(135deg, #d4af37, #92701d);
+    color: #111;
+}
+
+.channel-actions button:hover {
+    filter: brightness(1.15);
+}
+
+.channel-detail {
+    padding: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.channel-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.channel-detail-header img {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.channel-detail-header h3 {
+    color: #f0d16a;
+    font-size: 16px;
+}
+
+.channel-detail-header p {
+    margin-top: 5px;
+    color: #999;
+    font-size: 11px;
+}
+
+.channel-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.channel-post-card {
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.channel-post-card p {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.channel-post-date {
+    display: block;
+    margin-top: 10px;
+    color: #999;
+    font-size: 10px;
+}
+
+.channel-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.channel-form input,
+.channel-form textarea,
+.channel-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    outline: none;
+    background: #11151c;
+    color: #fff;
+    font: inherit;
+}
+
+.channel-form input:focus,
+.channel-form textarea:focus,
+.channel-form select:focus {
+    border-color: #d4af37;
+}
+
+.channel-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+@media (max-width: 480px) {
+    .channel-card {
+        gap: 10px;
+        padding: 11px;
+    }
+
+    .channel-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+    }
+
+    .channel-actions button {
+        min-width: 65px;
+        padding: 8px 6px;
+    }
+}
