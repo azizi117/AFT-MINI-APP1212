@@ -1,0 +1,240 @@
+/* =====================================
+   HAZARA JAT - SEARCH
+===================================== */
+
+.search-box {
+    position: relative;
+    width: 100%;
+    margin: 18px 0;
+}
+
+.search-box input,
+#searchInput {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 45px 13px 15px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.045);
+    color: #fff;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.search-box input:focus,
+#searchInput:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.09);
+}
+
+#searchInput::placeholder {
+    color: #888;
+}
+
+.search-section {
+    margin: 22px 0;
+}
+
+.search-section h3 {
+    margin-bottom: 13px;
+    color: #e8c75a;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.search-users-list,
+.search-posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search-user-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.search-user-item:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(212, 175, 55, 0.07);
+    transform: translateY(-2px);
+}
+
+.search-user-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border: 2px solid #c9a43a;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.search-user-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.search-user-info strong {
+    overflow: hidden;
+    color: #f5f5f5;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-user-info span {
+    color: #c9a43a;
+    font-size: 12px;
+    direction: ltr;
+    text-align: right;
+}
+
+.search-user-info small {
+    overflow: hidden;
+    color: #999;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.verified-badge {
+    display: grid;
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: #d4af37;
+    color: #111;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.search-post-item {
+    overflow: hidden;
+    padding: 13px;
+    border: 1px solid rgba(212, 175, 55, 0.13);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.035);
+    cursor: pointer;
+}
+
+.search-post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.search-post-header img {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #c9a43a;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.search-post-header div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.search-post-header strong {
+    color: #eee;
+    font-size: 13px;
+}
+
+.search-post-header small {
+    color: #999;
+    font-size: 11px;
+}
+
+.search-post-item > p {
+    margin: 8px 0;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.search-post-media {
+    overflow: hidden;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: #080a0e;
+}
+
+.search-post-media img,
+.search-post-media video {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+}
+
+.search-loading {
+    display: flex;
+    min-height: 160px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.search-loading .loading-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid rgba(212, 175, 55, 0.15);
+    border-top-color: #d4af37;
+    border-radius: 50%;
+    animation: searchSpin 0.8s linear infinite;
+}
+
+@keyframes searchSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#searchResults .empty-state {
+    padding: 35px 15px;
+    text-align: center;
+    color: #999;
+}
+
+#searchResults .empty-state-icon {
+    margin-bottom: 12px;
+    font-size: 38px;
+}
+
+@media (max-width: 480px) {
+    .search-user-item {
+        min-height: 68px;
+        padding: 9px;
+    }
+
+    .search-user-avatar {
+        width: 46px;
+        height: 46px;
+    }
+
+    .search-post-media img,
+    .search-post-media video {
+        max-height: 280px;
+    }
+}
