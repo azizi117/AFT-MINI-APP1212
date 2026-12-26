@@ -1,6 +1,258 @@
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/auth.css">
-<link rel="stylesheet" href="css/profile.css">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="HAZARA JAT - شبکه اجتماعی هزاره‌جات">
+  <title>HAZARA JAT</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/profile.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <button class="brand" onclick="hazaraNavigate('home')">
+        <span class="brand-symbol">H</span>
+        <span class="brand-name">HAZARA JAT</span>
+      </button>
+
+      <div class="top-actions">
+        <button class="icon-button" onclick="openAuthScreen()">ورود</button>
+        <button class="icon-button" onclick="hazaraNavigate('messages')">✉</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- صفحه خانه -->
+      <section id="home" class="page active">
+
+        <div class="hero">
+          <div class="hero-content">
+            <span class="hero-tag">شبکه اجتماعی هزاره‌جات</span>
+            <h1>به خانه خودت خوش آمدی</h1>
+            <p>ارتباط، دوستی و اشتراک لحظه‌های زندگی</p>
+            <button class="gold-button" onclick="openAuthScreen()">
+              شروع کن
+            </button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>داستان‌ها</h2>
+          <span>لحظه‌های دوستان</span>
+        </div>
+
+        <div class="stories" id="storiesList">
+          <div class="story-item">
+            <div class="story-avatar">+</div>
+            <span>داستان من</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>آخرین پست‌ها</h2>
+          <button onclick="hazaraNavigate('explore')">مشاهده همه</button>
+        </div>
+
+        <div id="postsList" class="posts-list">
+          <div class="empty-state">
+            <div class="empty-icon">✦</div>
+            <h3>هنوز پستی وجود ندارد</h3>
+            <p>اولین نفری باش که یک پست منتشر می‌کند.</p>
+            <button class="gold-button" onclick="openAuthScreen()">
+              ورود و شروع
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- صفحه جستجو -->
+      <section id="explore" class="page">
+        <div class="page-heading">
+          <h1>اکسپلور</h1>
+          <p>کشف دنیای هزاره‌جات</p>
+        </div>
+
+        <input
+          id="exploreSearch"
+          class="search-input"
+          type="search"
+          placeholder="جستجوی افراد و پست‌ها..."
+        >
+
+        <div class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <h3>کشف مطالب جدید</h3>
+          <p>به‌زودی محتوای عمومی اینجا نمایش داده می‌شود.</p>
+        </div>
+      </section>
+
+      <!-- صفحه ایجاد پست -->
+      <section id="create" class="page">
+        <div class="page-heading">
+          <h1>ایجاد پست</h1>
+          <p>لحظه‌هایت را با دیگران شریک کن.</p>
+        </div>
+
+        <div class="create-card">
+          <textarea
+            id="postText"
+            placeholder="چه چیزی می‌خواهی به اشتراک بگذاری؟"
+            rows="6"
+          ></textarea>
+
+          <button class="gold-button" onclick="hazaraSaveDraft()">
+            ذخیره پیش‌نویس
+          </button>
+        </div>
+      </section>
+
+      <!-- صفحه پیام‌ها -->
+      <section id="messages" class="page">
+        <div class="page-heading">
+          <h1>پیام‌ها</h1>
+          <p>گفتگو با دوستان</p>
+        </div>
+
+        <div class="empty-state">
+          <div class="empty-icon">✉</div>
+          <h3>هنوز گفتگویی نداری</h3>
+          <p>پس از ورود می‌توانی گفتگو را شروع کنی.</p>
+          <button class="gold-button" onclick="openAuthScreen()">
+            ورود به حساب
+          </button>
+        </div>
+      </section>
+
+      <!-- صفحه پروفایل -->
+      <section id="profile" class="page">
+        <div class="empty-state">
+          <div class="empty-icon">◉</div>
+          <h3>پروفایل من</h3>
+          <p>برای مشاهده پروفایل وارد حساب خودت شو.</p>
+          <button class="gold-button" onclick="openAuthScreen()">
+            ورود
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- منوی پایین -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="home">
+        <span>⌂</span>
+        <small>خانه</small>
+      </button>
+
+      <button class="nav-item" data-page="explore">
+        <span>⌕</span>
+        <small>اکسپلور</small>
+      </button>
+
+      <button class="nav-item" data-page="create">
+        <span>＋</span>
+        <small>ایجاد</small>
+      </button>
+
+      <button class="nav-item" data-page="messages">
+        <span>✉</span>
+        <small>پیام‌ها</small>
+      </button>
+
+      <button class="nav-item" data-page="profile">
+        <span>◉</span>
+        <small>پروفایل</small>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- صفحه ورود و ثبت نام -->
+  <div id="authScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+
+      <button class="auth-back" onclick="closeAuthScreen()">✕</button>
+
+      <div class="auth-logo">H</div>
+
+      <h2 class="auth-title">HAZARA JAT</h2>
+      <p class="auth-subtitle">به خانواده هزاره‌جات بپیوند</p>
+
+      <div class="auth-tabs">
+        <button type="button" onclick="switchAuthMode('login')">
+          ورود
+        </button>
+        <button type="button" onclick="switchAuthMode('signup')">
+          ثبت نام
+        </button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuth(event)">
+
+        <div id="nameField" hidden>
+          <input
+            id="authFullName"
+            class="auth-input"
+            type="text"
+            placeholder="نام کامل"
+            autocomplete="name"
+          >
+        </div>
+
+        <input
+          id="authEmail"
+          class="auth-input"
+          type="email"
+          placeholder="آدرس ایمیل"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          id="authPassword"
+          class="auth-input"
+          type="password"
+          placeholder="رمز عبور"
+          autocomplete="current-password"
+          minlength="6"
+          required
+        >
+
+        <button id="authSubmit" class="auth-submit" type="submit">
+          ورود به حساب
+        </button>
+
+      </form>
+
+      <button
+        id="forgotPasswordButton"
+        class="auth-forgot"
+        onclick="resetPassword()"
+      >
+        فراموشی رمز عبور؟
+      </button>
+
+      <p id="authMessage" class="auth-message"></p>
+
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/auth.js"></script>
+
+</body>
+</html>
