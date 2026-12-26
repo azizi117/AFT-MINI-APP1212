@@ -1,0 +1,213 @@
+/* =====================================
+   HAZARA JAT - ACCOUNT
+===================================== */
+
+.account-page {
+    width: 100%;
+    padding-bottom: 30px;
+}
+
+.account-card {
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.018)
+    );
+}
+
+.account-banner {
+    position: relative;
+    display: flex;
+    min-height: 135px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 110%, rgba(212,175,55,.25), transparent 55%),
+        linear-gradient(135deg, #171b22, #080a0e);
+}
+
+.account-banner::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(135deg, transparent 45%, rgba(212,175,55,.08) 46%, transparent 47%);
+    background-size: 35px 35px;
+    content: "";
+}
+
+.account-banner h2 {
+    position: relative;
+    color: #e8c75a;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+}
+
+.account-avatar-editor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: -53px;
+    position: relative;
+    z-index: 1;
+}
+
+.account-avatar-editor img {
+    width: 105px;
+    height: 105px;
+    border: 4px solid #d4af37;
+    border-radius: 50%;
+    background: #151515;
+    object-fit: cover;
+    box-shadow: 0 5px 25px rgba(0,0,0,.45);
+}
+
+.account-avatar-editor label {
+    padding: 8px 14px;
+    border: 1px solid rgba(212,175,55,.4);
+    border-radius: 10px;
+    background: rgba(212,175,55,.1);
+    color: #e8c75a;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.account-avatar-editor input[type="file"] {
+    display: none;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.account-field label {
+    color: #e8c75a;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.account-field input,
+.account-field textarea,
+.account-field select {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px;
+    border: 1px solid rgba(212,175,55,.2);
+    border-radius: 12px;
+    outline: none;
+    background: #11151c;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s ease;
+}
+
+.account-field textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.account-field input:focus,
+.account-field textarea:focus,
+.account-field select:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212,175,55,.07);
+}
+
+.account-field input::placeholder,
+.account-field textarea::placeholder {
+    color: #777;
+}
+
+.account-save-button {
+    min-height: 47px;
+    border: 1px solid #e8c75a;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #e5c451, #96721e);
+    color: #111;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.account-save-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212,175,55,.2);
+}
+
+.account-save-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.account-divider {
+    height: 1px;
+    margin: 5px 0;
+    background: rgba(255,255,255,.08);
+}
+
+.account-danger-zone {
+    padding: 16px;
+    border: 1px solid rgba(255,75,75,.2);
+    border-radius: 15px;
+    background: rgba(255,55,55,.035);
+}
+
+.account-danger-zone h3 {
+    margin-bottom: 8px;
+    color: #ff7777;
+    font-size: 13px;
+}
+
+.account-danger-zone p {
+    margin-bottom: 12px;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.account-danger-zone button {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,75,75,.35);
+    border-radius: 10px;
+    background: rgba(255,75,75,.08);
+    color: #ff7777;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .account-form {
+        padding: 15px;
+    }
+
+    .account-banner {
+        min-height: 115px;
+    }
+
+    .account-avatar-editor img {
+        width: 92px;
+        height: 92px;
+    }
+}
