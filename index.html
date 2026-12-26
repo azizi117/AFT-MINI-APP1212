@@ -2,764 +2,235 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#08090d">
-<title>HAZARA JAT</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#080a0e">
+  <meta name="description" content="HAZARA JAT - شبکه اجتماعی هزاره‌جات">
+  <title>HAZARA JAT | هزاره‌جات</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-
-:root{
---bg:#08090d;
---card:#11141c;
---card2:#191d27;
---gold:#d9b45f;
---gold2:#f3d995;
---text:#f8f5ed;
---muted:#9296a3;
---border:rgba(255,255,255,.09);
---glass:rgba(255,255,255,.045);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-background:var(--bg);
-color:var(--text);
-font-family:'Vazirmatn',sans-serif;
-min-height:100vh;
-overflow-x:hidden;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer;color:inherit}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea{color:var(--text)}
-.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:100px}
-.topbar{
-height:70px;position:sticky;top:0;z-index:50;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 17px;background:rgba(8,9,13,.94);
-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)
-}
-.brand{display:flex;align-items:center;gap:10px;background:none}
-.logo{
-width:43px;height:43px;border:1px solid var(--gold);
-border-radius:14px;display:grid;place-items:center;
-color:var(--gold2);font-size:26px;font-weight:900;
-box-shadow:0 0 20px #d9b45f20
-}
-.brand-name{font-size:15px;color:var(--gold2);font-weight:900;letter-spacing:1px}
-.top-actions{display:flex;gap:8px}
-.icon-btn{
-width:42px;height:42px;border-radius:13px;
-border:1px solid var(--border);background:var(--glass);
-color:var(--gold2)
-}
-.main{padding:17px 14px}
-.page{display:none;animation:appear .25s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{
-min-height:280px;padding:28px 23px;display:flex;align-items:center;
-position:relative;overflow:hidden;border-radius:25px;
-border:1px solid #d9b45f45;
-background:
-linear-gradient(90deg,#08090df5,#08090d99),
-linear-gradient(145deg,#65502d,#171923 55%,#332b1d);
-}
-.hero:after{
-content:"H";position:absolute;left:5px;bottom:-95px;
-font-size:330px;font-weight:900;color:#d9b45f0b
-}
-.hero-content{position:relative;z-index:2}
-.hero-tag{color:var(--gold);font-size:12px;font-weight:800}
-.hero h1{font-size:27px;line-height:1.8;margin:12px 0}
-.hero p{font-size:13px;color:#b7b7b7;line-height:2}
-.gold-btn{
-min-height:45px;padding:0 20px;border-radius:13px;
-background:linear-gradient(135deg,var(--gold2),#bd9140);
-color:#17130a;font-weight:900;border:0;
-box-shadow:0 7px 22px #d9b45f25
-}
-.gold-btn:active{transform:scale(.97)}
-.section-head{
-display:flex;align-items:center;justify-content:space-between;
-margin:25px 2px 14px
-}
-.section-head h2{font-size:17px}
-.section-head button{background:none;color:var(--gold);font-size:12px}
-.stories{display:flex;gap:13px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
-.story{flex:0 0 67px;text-align:center;font-size:11px;color:var(--muted)}
-.story-circle{
-width:62px;height:62px;margin:auto auto 7px;border-radius:50%;
-display:grid;place-items:center;border:2px solid var(--gold);
-background:var(--card2);font-size:25px;color:var(--gold2)
-}
-.post{
-margin-bottom:15px;background:var(--card);
-border:1px solid var(--border);border-radius:19px;overflow:hidden
-}
-.post-head{padding:14px;display:flex;align-items:center;gap:11px}
-.avatar{
-width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
-background:#29251b;border:1px solid #d9b45f66;color:var(--gold2);
-font-weight:900;overflow:hidden
-}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.user-info{flex:1;min-width:0}
-.user-info strong{display:block;font-size:13px}
-.user-info small{font-size:10px;color:var(--muted)}
-.post-body{padding:4px 14px 15px;font-size:13px;line-height:2.1;white-space:pre-wrap;overflow-wrap:anywhere}
-.post-image{width:100%;max-height:430px;object-fit:cover;display:block}
-.post-actions{padding:11px 14px;display:flex;gap:19px;border-top:1px solid var(--border)}
-.post-actions button{background:none;color:var(--muted);font-size:12px}
-.post-actions button.liked{color:#ff657b}
-.empty{
-padding:35px 17px;text-align:center;background:var(--card);
-border:1px solid var(--border);border-radius:20px;margin-top:18px
-}
-.empty-icon{font-size:34px;color:var(--gold);margin-bottom:12px}
-.empty h3{font-size:15px;margin-bottom:7px}
-.empty p{font-size:12px;color:var(--muted);line-height:2}
-.page-title{margin:5px 0 20px}
-.page-title h1{font-size:21px}
-.page-title p{font-size:12px;color:var(--muted);margin-top:5px}
-.input,.textarea{
-width:100%;padding:14px;border-radius:13px;
-border:1px solid var(--border);background:#0b0e14;
-outline:none;font-size:13px
-}
-.input:focus,.textarea:focus{border-color:var(--gold)}
-.textarea{min-height:130px;resize:vertical;line-height:2}
-.form-card{padding:17px;background:var(--card);border:1px solid var(--border);border-radius:19px}
-.form-card .gold-btn{width:100%;margin-top:13px}
-.search-box{margin-bottom:15px}
-.profile-cover{
-height:145px;border-radius:19px;
-background:linear-gradient(135deg,#59472a,#171923 55%,#302719);
-border:1px solid #d9b45f55
-}
-.profile-info{
-margin-top:-35px;padding:0 17px 20px;position:relative
-}
-.profile-avatar{
-width:82px;height:82px;border-radius:50%;
-border:3px solid var(--bg);background:#302719;
-display:grid;place-items:center;font-size:29px;color:var(--gold2);
-overflow:hidden
-}
-.profile-avatar img{width:100%;height:100%;object-fit:cover}
-.profile-name{font-size:18px;font-weight:900;margin-top:10px}
-.profile-username{font-size:12px;color:var(--gold)}
-.profile-bio{font-size:13px;color:var(--muted);margin-top:9px;line-height:2}
-.stats{display:flex;gap:25px;margin:19px 0}
-.stat strong{display:block;font-size:17px;color:var(--gold2)}
-.stat span{font-size:11px;color:var(--muted)}
-.profile-buttons{display:flex;gap:9px;flex-wrap:wrap}
-.secondary-btn{
-padding:10px 15px;border-radius:12px;
-border:1px solid var(--border);background:var(--glass);font-size:12px
-}
-.bottom-nav{
-position:fixed;z-index:100;bottom:0;left:50%;transform:translateX(-50%);
-width:100%;max-width:760px;min-height:75px;
-padding:9px 5px calc(9px + env(safe-area-inset-bottom));
-display:flex;justify-content:space-around;align-items:center;
-background:#10121af5;backdrop-filter:blur(20px);
-border-top:1px solid var(--border)
-}
-.nav-item{
-min-width:53px;background:none;color:#777c89;
-display:flex;flex-direction:column;align-items:center;gap:3px
-}
-.nav-item span{font-size:23px}
-.nav-item small{font-size:10px}
-.nav-item.active{color:var(--gold2)}
-.modal{
-position:fixed;inset:0;z-index:300;background:#000c;
-display:flex;align-items:center;justify-content:center;padding:17px;
-backdrop-filter:blur(9px)
-}
-.modal[hidden]{display:none}
-.modal-card{
-width:100%;max-width:430px;padding:24px;
-background:#151821;border:1px solid #d9b45f55;border-radius:23px;
-max-height:90vh;overflow-y:auto
-}
-.modal-title{font-size:19px;color:var(--gold2);margin-bottom:17px}
-.modal-close{float:left;background:none;color:var(--muted);font-size:20px}
-.modal-card .input,.modal-card .textarea{margin-bottom:12px}
-.toast{
-position:fixed;z-index:600;bottom:95px;left:50%;transform:translateX(-50%);
-padding:12px 18px;border-radius:13px;background:#262116;
-border:1px solid #d9b45f66;color:var(--gold2);font-size:12px;
-max-width:90%;text-align:center
-}
-.auth-screen{
-position:fixed;inset:0;z-index:500;background:#08090df7;
-display:flex;align-items:center;justify-content:center;padding:17px;
-overflow-y:auto
-}
-.auth-screen[hidden]{display:none}
-.auth-card{
-width:100%;max-width:420px;padding:27px 22px;
-border-radius:25px;border:1px solid #d9b45f55;
-background:linear-gradient(150deg,#1b1e28,#0d0f15);
-position:relative
-}
-.auth-logo{
-width:68px;height:68px;margin:0 auto 13px;
-display:grid;place-items:center;border:2px solid var(--gold);
-border-radius:21px;color:var(--gold2);font-size:38px;font-weight:900
-}
-.auth-card h2{text-align:center;color:var(--gold2);font-size:21px}
-.auth-card>p{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 22px}
-.auth-tabs{display:flex;padding:4px;background:#090b10;border-radius:12px;margin-bottom:18px}
-.auth-tabs button{flex:1;padding:11px;background:none;color:var(--muted);border-radius:9px;font-size:13px}
-.auth-tabs button.active{background:linear-gradient(135deg,var(--gold2),#bd9140);color:#17130a;font-weight:900}
-.auth-card .input{margin-bottom:12px}
-.auth-submit{width:100%;margin-top:5px}
-.auth-message{text-align:center;font-size:12px;line-height:2;margin-top:12px;color:var(--muted)}
-.auth-message.error{color:#ff7777}
-.auth-message.success{color:#69d59b}
-@media(min-width:761px){
-body{padding:20px 0}
-.app{border:1px solid var(--border);border-radius:24px;overflow:hidden;min-height:calc(100vh - 40px)}
-.bottom-nav{bottom:20px;border-radius:0 0 24px 24px}
-}
-</style>
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/posts.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/messages.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
-<div class="app">
 
-<header class="topbar">
-<button class="brand" onclick="go('home')">
-<span class="logo">H</span><span class="brand-name">HAZARA JAT</span>
-</button>
-<div class="top-actions">
-<button class="icon-btn" onclick="openAuth()">♙</button>
-<button class="icon-btn" onclick="go('messages')">✉</button>
-</div>
-</header>
+  <div id="app">
 
-<main class="main">
-
-<section class="page active" id="home">
-<div class="hero">
-<div class="hero-content">
-<span class="hero-tag">شبکه اجتماعی هزاره‌جات</span>
-<h1>خانه‌ای برای ارتباط و دوستی</h1>
-<p>لحظه‌هایت را به اشتراک بگذار و با دوستانت ارتباط بگیر.</p>
-<button class="gold-btn" onclick="openAuth()">به خانواده ما بپیوند</button>
-</div>
-</div>
-
-<div class="section-head"><h2>داستان‌ها</h2><button onclick="createStory()">افزودن داستان +</button></div>
-<div class="stories" id="stories">
-<div class="story"><div class="story-circle">＋</div>داستان من</div>
-</div>
-
-<div class="section-head"><h2>آخرین پست‌ها</h2><button onclick="loadPosts()">بروزرسانی</button></div>
-<div id="posts"><div class="empty"><div class="empty-icon">✦</div><h3>به هزاره‌جات خوش آمدی</h3><p>برای دیدن پست‌ها وارد حساب شو.</p></div></div>
-</section>
-
-<section class="page" id="explore">
-<div class="page-title"><h1>اکسپلور</h1><p>مطالب و کاربران را کشف کن</p></div>
-<input class="input search-box" id="searchInput" placeholder="جستجوی پست‌ها..." oninput="searchPosts(this.value)">
-<div id="explorePosts"></div>
-</section>
-
-<section class="page" id="create">
-<div class="page-title"><h1>ایجاد پست</h1><p>لحظه‌هایت را با دوستانت شریک کن</p></div>
-<div class="form-card">
-<textarea class="textarea" id="postContent" placeholder="چه چیزی در ذهن داری؟"></textarea>
-<input class="input" id="postImage" type="url" placeholder="لینک تصویر (اختیاری)" style="margin-top:12px">
-<button class="gold-btn" onclick="createPost()">انتشار پست</button>
-</div>
-</section>
-
-<section class="page" id="messages">
-<div class="page-title"><h1>پیام‌ها</h1><p>گفتگوهای خصوصی</p></div>
-<div class="empty"><div class="empty-icon">✉</div><h3>پیام‌رسانی</h3><p>برای فعال‌سازی پیام‌ها باید جدول messages و سیاست‌های دسترسی آن در دیتابیس تنظیم شده باشد.</p></div>
-</section>
-
-<section class="page" id="profile">
-<div id="profileContent">
-<div class="empty"><div class="empty-icon">◉</div><h3>پروفایل من</h3><p>برای مشاهده پروفایل وارد حساب شو.</p><button class="gold-btn" onclick="openAuth()">ورود</button></div>
-</div>
-</section>
-
-<section class="page" id="groups">
-<div class="page-title"><h1>گروه‌ها</h1><p>گفتگوهای گروهی</p></div>
-<div class="empty"><div class="empty-icon">♧</div><h3>گروه‌های هزاره‌جات</h3><p>اتصال این قسمت نیازمند جدول groups و group_members و تنظیم دسترسی‌هاست.</p></div>
-</section>
-
-<section class="page" id="channels">
-<div class="page-title"><h1>کانال‌ها</h1><p>کانال‌های عمومی و اطلاع‌رسانی</p></div>
-<div class="empty"><div class="empty-icon">▤</div><h3>کانال‌های هزاره‌جات</h3><p>اتصال این قسمت نیازمند تنظیم جدول channels و channel_posts است.</p></div>
-</section>
-
-</main>
-
-<nav class="bottom-nav">
-<button class="nav-item active" data-page="home" onclick="go('home')"><span>⌂</span><small>خانه</small></button>
-<button class="nav-item" data-page="explore" onclick="go('explore')"><span>⌕</span><small>اکسپلور</small></button>
-<button class="nav-item" data-page="create" onclick="go('create')"><span>＋</span><small>ایجاد</small></button>
-<button class="nav-item" data-page="messages" onclick="go('messages')"><span>✉</span><small>پیام‌ها</small></button>
-<button class="nav-item" data-page="profile" onclick="go('profile')"><span>◉</span><small>پروفایل</small></button>
-</nav>
-</div>
-
-<!-- ورود و ثبت نام -->
-<div class="auth-screen" id="authScreen" hidden>
-<div class="auth-card">
-<button class="modal-close" onclick="closeAuth()">✕</button>
-<div class="auth-logo">H</div>
-<h2>HAZARA JAT</h2>
-<p>به خانواده هزاره‌جات بپیوند</p>
-<div class="auth-tabs">
-<button id="loginTab" class="active" onclick="setMode('login')">ورود</button>
-<button id="signupTab" onclick="setMode('signup')">ثبت نام</button>
-</div>
-<form onsubmit="authenticate(event)">
-<input class="input" id="fullName" placeholder="نام کامل" style="display:none">
-<input class="input" id="email" type="email" placeholder="ایمیل" autocomplete="email" required>
-<input class="input" id="password" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" minlength="6" required>
-<button class="gold-btn auth-submit" id="authSubmit">ورود به حساب</button>
-</form>
-<button onclick="resetPassword()" style="display:block;margin:15px auto;background:none;color:var(--gold);font-size:12px">فراموشی رمز عبور</button>
-<div id="authMessage" class="auth-message"></div>
-</div>
-</div>
-
-<!-- ویرایش پروفایل -->
-<div class="modal" id="editModal" hidden>
-<div class="modal-card">
-<button class="modal-close" onclick="closeEdit()">✕</button>
-<h2 class="modal-title">ویرایش پروفایل</h2>
-<input class="input" id="editName" placeholder="نام کامل">
-<input class="input" id="editUsername" placeholder="نام کاربری">
-<textarea class="textarea" id="editBio" placeholder="درباره من"></textarea>
-<input class="input" id="editAvatar" placeholder="لینک تصویر پروفایل">
-<button class="gold-btn" style="width:100%" onclick="saveProfile()">ذخیره تغییرات</button>
-</div>
-</div>
-
-<!-- نظرات -->
-<div class="modal" id="commentModal" hidden>
-<div class="modal-card">
-<button class="modal-close" onclick="closeComments()">✕</button>
-<h2 class="modal-title">نظرات</h2>
-<div id="commentList"></div>
-<input class="input" id="commentText" placeholder="نظر خود را بنویس...">
-<button class="gold-btn" style="width:100%;margin-top:10px" onclick="sendComment()">ارسال نظر</button>
-</div>
-</div>
-
-<div id="toast" class="toast" hidden></div>
-
-<script>
-"use strict";
-
-/* تنظیم اتصال Supabase */
-const SUPABASE_URL="https://vnxieyyzkbwiznlptgio.supabase.co";
-const SUPABASE_KEY="sb_publishable_pwHt4HLIEA0p0XYfLMOrMA_AefsjM-C";
-const BUCKET="hazara-media";
-
-let db=null;
-let currentUser=null;
-let currentProfile=null;
-let authMode="login";
-let activeCommentPost=null;
-let allPosts=[];
-
-if(window.supabase){
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
-    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
-  });
-}
-
-function toast(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;
-  el.hidden=false;
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>el.hidden=true,3000);
-}
-
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function go(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const target=document.getElementById(page);
-  if(target)target.classList.add("active");
-  document.querySelectorAll(".nav-item").forEach(b=>{
-    b.classList.toggle("active",b.dataset.page===page);
-  });
-  if(page==="profile")renderProfile();
-  if(page==="explore")renderExplore(allPosts);
-}
-
-function openAuth(){
-  if(currentUser){toast("شما وارد حساب شده‌اید.");return;}
-  document.getElementById("authScreen").hidden=false;
-}
-function closeAuth(){document.getElementById("authScreen").hidden=true;}
-
-function setMode(mode){
-  authMode=mode;
-  document.getElementById("loginTab").classList.toggle("active",mode==="login");
-  document.getElementById("signupTab").classList.toggle("active",mode==="signup");
-  document.getElementById("fullName").style.display=mode==="signup"?"block":"none";
-  document.getElementById("authSubmit").textContent=mode==="signup"?"ساخت حساب":"ورود به حساب";
-  document.getElementById("authMessage").textContent="";
-}
-
-function authMessage(message,type=""){
-  const el=document.getElementById("authMessage");
-  el.textContent=message;
-  el.className="auth-message "+type;
-}
-
-async function authenticate(event){
-  event.preventDefault();
-  if(!db){authMessage("کتابخانه اتصال بارگذاری نشده است.");return;}
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const name=document.getElementById("fullName").value.trim();
-  const button=document.getElementById("authSubmit");
-  button.disabled=true;
-  button.textContent="لطفاً صبر کنید...";
-  try{
-    let result;
-    if(authMode==="signup"){
-      result=await db.auth.signUp({
-        email,password,
-        options:{data:{full_name:name}}
-      });
-    }else{
-      result=await db.auth.signInWithPassword({email,password});
-    }
-    if(result.error)throw result.error;
-    if(authMode==="signup"&&!result.data.session){
-      authMessage("حساب ساخته شد. ایمیل خود را برای تأیید بررسی کن.","success");
-    }else{
-      currentUser=result.data.user;
-      closeAuth();
-      await loadProfile();
-      await loadPosts();
-      toast("با موفقیت وارد شدی.");
-    }
-  }catch(error){
-    authMessage(translateError(error.message),"error");
-  }finally{
-    button.disabled=false;
-    button.textContent=authMode==="signup"?"ساخت حساب":"ورود به حساب";
-  }
-}
-
-function translateError(message){
-  const m=String(message||"");
-  if(m.includes("Invalid login credentials"))return "ایمیل یا رمز عبور اشتباه است.";
-  if(m.includes("User already registered"))return "این ایمیل قبلاً ثبت شده است.";
-  if(m.includes("Password should be"))return "رمز عبور باید حداقل ۶ حرف باشد.";
-  if(m.includes("Email not confirmed"))return "ابتدا ایمیل خود را تأیید کن.";
-  if(m.includes("Failed to fetch"))return "اتصال اینترنت یا سرور برقرار نیست.";
-  return "خطا: "+m;
-}
-
-async function resetPassword(){
-  if(!db)return;
-  const email=document.getElementById("email").value.trim();
-  if(!email){authMessage("ابتدا ایمیل خود را وارد کن.","error");return;}
-  const {error}=await db.auth.resetPasswordForEmail(email);
-  if(error)authMessage(error.message,"error");
-  else authMessage("لینک بازیابی به ایمیل ارسال شد.","success");
-}
-
-async function logout(){
-  if(!db)return;
-  const {error}=await db.auth.signOut();
-  if(error){toast(error.message);return;}
-  currentUser=null;currentProfile=null;
-  document.getElementById("profileContent").innerHTML=
-  '<div class="empty"><div class="empty-icon">◉</div><h3>از حساب خارج شدی</h3><button class="gold-btn" onclick="openAuth()">ورود مجدد</button></div>';
-  toast("از حساب خارج شدی.");
-}
-
-async function loadProfile(){
-  if(!currentUser||!db)return;
-  const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
-  if(error){console.error(error);return;}
-  currentProfile=data||{
-    id:currentUser.id,
-    full_name:currentUser.user_metadata?.full_name||"کاربر هزاره‌جات",
-    username:currentUser.email?.split("@")[0]||"user",
-    bio:"",
-    avatar_url:""
-  };
-  renderProfile();
-}
-
-function renderProfile(){
-  const el=document.getElementById("profileContent");
-  if(!currentUser){
-    el.innerHTML='<div class="empty"><div class="empty-icon">◉</div><h3>پروفایل من</h3><p>برای مشاهده پروفایل وارد حساب شو.</p><button class="gold-btn" onclick="openAuth()">ورود</button></div>';
-    return;
-  }
-  const p=currentProfile||{};
-  const avatar=p.avatar_url?
-    `<img src="${escapeHTML(p.avatar_url)}" alt="تصویر پروفایل">`:
-    "H";
-  el.innerHTML=`
-    <div class="profile-cover"></div>
-    <div class="profile-info">
-      <div class="profile-avatar">${avatar}</div>
-      <div class="profile-name">${escapeHTML(p.full_name||"کاربر")}</div>
-      <div class="profile-username">@${escapeHTML(p.username||"user")}</div>
-      <div class="profile-bio">${escapeHTML(p.bio||"هنوز توضیحی نوشته نشده است.")}</div>
-      <div class="stats">
-        <div class="stat"><strong>—</strong><span>پست‌ها</span></div>
-        <div class="stat"><strong>—</strong><span>دنبال‌کننده</span></div>
-        <div class="stat"><strong>—</strong><span>دنبال‌شونده</span></div>
-      </div>
-      <div class="profile-buttons">
-        <button class="gold-btn" onclick="openEdit()">ویرایش پروفایل</button>
-        <button class="secondary-btn" onclick="logout()">خروج از حساب</button>
-      </div>
+    <!-- Loading -->
+    <div id="appLoading" class="app-loading">
+      <div class="loading-logo">H</div>
+      <h2>HAZARA JAT</h2>
+      <p>در حال آماده‌سازی...</p>
     </div>
-    <div class="section-head"><h2>پست‌های من</h2></div>
-    <div id="myPosts"></div>`;
-  renderMyPosts();
-}
 
-function openEdit(){
-  if(!currentUser){openAuth();return;}
-  const p=currentProfile||{};
-  document.getElementById("editName").value=p.full_name||"";
-  document.getElementById("editUsername").value=p.username||"";
-  document.getElementById("editBio").value=p.bio||"";
-  document.getElementById("editAvatar").value=p.avatar_url||"";
-  document.getElementById("editModal").hidden=false;
-}
-function closeEdit(){document.getElementById("editModal").hidden=true;}
+    <!-- Authentication -->
+    <section id="authScreen" class="auth-screen hidden">
+      <div class="auth-container">
 
-async function saveProfile(){
-  if(!currentUser||!db)return;
-  const values={
-    id:currentUser.id,
-    full_name:document.getElementById("editName").value.trim(),
-    username:document.getElementById("editUsername").value.trim(),
-    bio:document.getElementById("editBio").value.trim(),
-    avatar_url:document.getElementById("editAvatar").value.trim()
-  };
-  if(!values.username){toast("نام کاربری را وارد کن.");return;}
-  const {data,error}=await db.from("profiles")
-    .upsert(values,{onConflict:"id"}).select().single();
-  if(error){toast("ذخیره نشد: "+error.message);return;}
-  currentProfile=data;
-  closeEdit();
-  renderProfile();
-  toast("پروفایل ذخیره شد.");
-}
+        <div class="brand">
+          <div class="brand-logo">H</div>
+          <h1>هزاره‌جات</h1>
+          <p>HAZARA JAT</p>
+        </div>
 
-/* پست‌ها */
-async function loadPosts(){
-  if(!db)return;
-  const box=document.getElementById("posts");
-  box.innerHTML='<div class="empty"><p>در حال دریافت پست‌ها...</p></div>';
-  const {data,error}=await db.from("posts")
-    .select("*").order("created_at",{ascending:false}).limit(50);
-  if(error){
-    box.innerHTML='<div class="empty"><h3>دریافت پست‌ها ناموفق بود</h3><p>'+escapeHTML(error.message)+'</p></div>';
-    return;
-  }
-  allPosts=data||[];
-  await enrichPosts(allPosts);
-  renderPosts(allPosts,box);
-  renderExplore(allPosts);
-  renderMyPosts();
-}
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">
+            ورود
+          </button>
+          <button type="button" class="auth-tab" data-auth-tab="register">
+            ثبت‌نام
+          </button>
+        </div>
 
-async function enrichPosts(posts){
-  const ids=[...new Set(posts.map(p=>p.user_id).filter(Boolean))];
-  if(!ids.length)return;
-  const {data}=await db.from("profiles")
-    .select("id,full_name,username,avatar_url").in("id",ids);
-  const map={};
-  (data||[]).forEach(p=>map[p.id]=p);
-  posts.forEach(p=>p.author=map[p.user_id]||{full_name:"کاربر",username:"user"});
-}
+        <form id="loginForm">
+          <h2>خوش آمدید</h2>
+          <input id="loginEmail" type="email" placeholder="ایمیل" required>
+          <input id="loginPassword" type="password" placeholder="رمز عبور" required>
+          <button type="submit">ورود به حساب</button>
+        </form>
 
-function postHTML(p){
-  const author=p.author||{};
-  const liked=!!p.liked_by_me;
-  const image=p.image_url?
-    `<img class="post-image" src="${escapeHTML(p.image_url)}" alt="تصویر پست" loading="lazy">`:"";
-  const avatar=author.avatar_url?
-    `<img src="${escapeHTML(author.avatar_url)}" alt="">`:"H";
-  return `
-  <article class="post">
-    <div class="post-head">
-      <div class="avatar">${avatar}</div>
-      <div class="user-info">
-        <strong>${escapeHTML(author.full_name||"کاربر")}</strong>
-        <small>@${escapeHTML(author.username||"user")} · ${formatDate(p.created_at)}</small>
+        <form id="registerForm" class="hidden">
+          <h2>ساخت حساب جدید</h2>
+          <input id="registerName" type="text" placeholder="نام کامل" required>
+          <input id="registerUsername" type="text" placeholder="نام کاربری" required>
+          <input id="registerEmail" type="email" placeholder="ایمیل" required>
+          <input id="registerPassword" type="password" placeholder="رمز عبور" required>
+          <button type="submit">ایجاد حساب</button>
+        </form>
+
       </div>
-    </div>
-    <div class="post-body">${escapeHTML(p.content||"")}</div>
-    ${image}
-    <div class="post-actions">
-      <button class="${liked?"liked":""}" onclick="toggleLike('${p.id}',this)">♥ ${p.like_count??"لایک"}</button>
-      <button onclick="openComments('${p.id}')">◯ نظر</button>
-      <button onclick="sharePost('${p.id}')">↗ اشتراک</button>
-    </div>
-  </article>`;
-}
+    </section>
 
-function formatDate(date){
-  if(!date)return "";
-  return new Date(date).toLocaleDateString("fa-IR");
-}
+    <!-- Main Application -->
+    <main id="mainApp" class="main-app hidden">
 
-function renderPosts(posts,container){
-  if(!posts.length){
-    container.innerHTML='<div class="empty"><div class="empty-icon">✦</div><h3>هنوز پستی وجود ندارد</h3><p>اولین پست را منتشر کن.</p></div>';
-    return;
-  }
-  container.innerHTML=posts.map(postHTML).join("");
-}
+      <!-- Header -->
+      <header class="top-header">
+        <button type="button" id="menuButton" aria-label="منو">☰</button>
 
-function renderExplore(posts){
-  const box=document.getElementById("explorePosts");
-  if(box)renderPosts(posts,box);
-}
+        <div class="header-brand">
+          <span class="header-logo">H</span>
+          <div>
+            <strong>هزاره‌جات</strong>
+            <small>HAZARA JAT</small>
+          </div>
+        </div>
 
-function searchPosts(query){
-  const q=query.trim().toLowerCase();
-  const filtered=allPosts.filter(p=>
-    String(p.content||"").toLowerCase().includes(q)||
-    String(p.author?.username||"").toLowerCase().includes(q)
-  );
-  renderExplore(filtered);
-}
+        <div class="header-actions">
+          <button type="button" data-page="notifications" aria-label="اعلان‌ها">♧</button>
+          <button type="button" data-page="messages" aria-label="پیام‌ها">✉</button>
+        </div>
+      </header>
 
-async function createPost(){
-  if(!currentUser){openAuth();return;}
-  const content=document.getElementById("postContent").value.trim();
-  const image_url=document.getElementById("postImage").value.trim();
-  if(!content&&!image_url){toast("متن یا تصویر وارد کن.");return;}
-  const {error}=await db.from("posts").insert({
-    user_id:currentUser.id,content,image_url:image_url||null
-  });
-  if(error){toast("انتشار ناموفق: "+error.message);return;}
-  document.getElementById("postContent").value="";
-  document.getElementById("postImage").value="";
-  toast("پست منتشر شد.");
-  go("home");
-  await loadPosts();
-}
+      <!-- Pages -->
+      <div id="pageContainer">
 
-async function renderMyPosts(){
-  const box=document.getElementById("myPosts");
-  if(!box||!currentUser)return;
-  const mine=allPosts.filter(p=>p.user_id===currentUser.id);
-  renderPosts(mine,box);
-}
+        <!-- Home -->
+        <section id="homePage" class="page active">
 
-async function toggleLike(postId,button){
-  if(!currentUser){openAuth();return;}
-  const post=allPosts.find(p=>String(p.id)===String(postId));
-  if(!post)return;
-  const {data:existing,error:checkError}=await db.from("post_likes")
-    .select("id").eq("post_id",postId).eq("user_id",currentUser.id).maybeSingle();
-  if(checkError){toast("بررسی لایک ناموفق بود: "+checkError.message);return;}
-  if(existing){
-    const {error}=await db.from("post_likes").delete().eq("id",existing.id);
-    if(error){toast(error.message);return;}
-  }else{
-    const {error}=await db.from("post_likes").insert({post_id:postId,user_id:currentUser.id});
-    if(error){toast(error.message);return;}
-  }
-  await loadPosts();
-}
+          <section class="welcome-banner">
+            <div class="welcome-content">
+              <span>به جامعه ما خوش آمدید</span>
+              <h2>هزاره‌جات؛ خانه همه ما</h2>
+              <p>با دوستانت ارتباط بگیر و لحظه‌هایت را به اشتراک بگذار.</p>
+            </div>
+            <div class="welcome-emblem">H</div>
+          </section>
 
-async function openComments(postId){
-  activeCommentPost=postId;
-  document.getElementById("commentModal").hidden=false;
-  document.getElementById("commentList").innerHTML="در حال دریافت...";
-  const {data,error}=await db.from("comments").select("*")
-    .eq("post_id",postId).order("created_at",{ascending:true});
-  if(error){
-    document.getElementById("commentList").textContent="خطا: "+error.message;
-    return;
-  }
-  const list=document.getElementById("commentList");
-  list.innerHTML=(data||[]).map(c=>
-    `<div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:12px">${escapeHTML(c.content)}</div>`
-  ).join("")||'<p style="color:var(--muted);font-size:12px;margin-bottom:12px">هنوز نظری ثبت نشده است.</p>';
-}
-function closeComments(){document.getElementById("commentModal").hidden=true;}
+          <!-- Stories -->
+          <section class="stories-section">
+            <div class="section-heading">
+              <h3>داستان‌ها</h3>
+              <button type="button" id="addStoryButton">افزودن +</button>
+            </div>
+            <div id="storiesList" class="stories-list"></div>
+          </section>
 
-async function sendComment(){
-  if(!currentUser){openAuth();return;}
-  const content=document.getElementById("commentText").value.trim();
-  if(!content||!activeCommentPost)return;
-  const {error}=await db.from("comments").insert({
-    post_id:activeCommentPost,user_id:currentUser.id,content
-  });
-  if(error){toast("ثبت نظر ناموفق: "+error.message);return;}
-  document.getElementById("commentText").value="";
-  await openComments(activeCommentPost);
-  toast("نظر ثبت شد.");
-}
+          <!-- Post Composer -->
+          <section class="post-composer">
+            <div class="composer-header">
+              <div id="composerAvatar" class="user-avatar">H</div>
+              <button type="button" id="openPostComposer">
+                چه چیزی در ذهن داری؟
+              </button>
+            </div>
+            <div class="composer-actions">
+              <button type="button" id="composerPhoto">▧ عکس</button>
+              <button type="button" id="composerVideo">▷ ویدیو</button>
+              <button type="button" id="composerText">✎ نوشته</button>
+            </div>
+          </section>
 
-async function sharePost(id){
-  const url=location.href.split("#")[0]+"#post-"+id;
-  try{
-    if(navigator.share)await navigator.share({title:"HAZARA JAT",url});
-    else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast("لینک کپی شد.");}
-    else toast(url);
-  }catch(e){}
-}
+          <!-- Feed -->
+          <section class="feed-section">
+            <div class="section-heading">
+              <h3>آخرین پست‌ها</h3>
+              <button type="button" id="refreshFeed">تازه‌سازی</button>
+            </div>
+            <div id="postsFeed"></div>
+          </section>
 
-/* استوری: فعلاً رابط افزودن، تا جدول و ستون‌های استوری تأیید شود */
-function createStory(){
-  if(!currentUser){openAuth();return;}
-  toast("برای فعال‌سازی استوری باید ساختار جدول stories بررسی شود.");
-}
+        </section>
 
-/* شروع برنامه */
-async function initialize(){
-  if(!db){
-    toast("کتابخانه Supabase بارگذاری نشده است.");
-    return;
-  }
-  const {data,error}=await db.auth.getSession();
-  if(error)console.error(error);
-  currentUser=data?.session?.user||null;
-  if(currentUser)await loadProfile();
-  await loadPosts();
+        <!-- Explore -->
+        <section id="explorePage" class="page hidden">
+          <h2>اکسپلور</h2>
+          <div class="search-box">
+            <input id="exploreSearch" type="search" placeholder="جستجو در هزاره‌جات...">
+          </div>
+          <div id="exploreResults"></div>
+        </section>
 
-  db.auth.onAuthStateChange(async(event,session)=>{
-    currentUser=session?.user||null;
-    if(currentUser){
-      await loadProfile();
-      await loadPosts();
-    }else{
-      currentProfile=null;
-      renderProfile();
-    }
-  });
-}
+        <!-- Create -->
+        <section id="createPage" class="page hidden">
+          <h2>ایجاد پست</h2>
+          <form id="createPostForm">
+            <textarea id="postCaption" placeholder="متن پست خود را بنویسید..."></textarea>
+            <input id="postMedia" type="file" accept="image/*,video/*">
+            <div id="postMediaPreview"></div>
+            <button type="submit">انتشار پست</button>
+          </form>
+        </section>
 
-document.addEventListener("DOMContentLoaded",initialize);
-</script>
+        <!-- Messages -->
+        <section id="messagesPage" class="page hidden">
+          <h2>پیام‌ها</h2>
+          <div id="conversationList"></div>
+          <div id="chatWindow" class="hidden">
+            <div id="chatHeader"></div>
+            <div id="chatMessages"></div>
+            <form id="messageForm">
+              <input id="messageInput" type="text" placeholder="پیامت را بنویس...">
+              <button type="submit">ارسال</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section id="notificationsPage" class="page hidden">
+          <h2>اعلان‌ها</h2>
+          <div id="notificationsList"></div>
+        </section>
+
+        <!-- Profile -->
+        <section id="profilePage" class="page hidden">
+          <div id="profileContent"></div>
+        </section>
+
+        <!-- Groups -->
+        <section id="groupsPage" class="page hidden">
+          <h2>گروه‌ها</h2>
+          <button type="button" id="createGroupButton">ساخت گروه جدید +</button>
+          <div id="groupsList"></div>
+        </section>
+
+        <!-- Channels -->
+        <section id="channelsPage" class="page hidden">
+          <h2>کانال‌ها</h2>
+          <button type="button" id="createChannelButton">ساخت کانال جدید +</button>
+          <div id="channelsList"></div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <button type="button" class="nav-item active" data-page="home">
+          <span>⌂</span><small>خانه</small>
+        </button>
+        <button type="button" class="nav-item" data-page="explore">
+          <span>⌕</span><small>اکسپلور</small>
+        </button>
+        <button type="button" class="nav-item create-nav" data-page="create">
+          <span>＋</span><small>ایجاد</small>
+        </button>
+        <button type="button" class="nav-item" data-page="messages">
+          <span>✉</span><small>پیام‌ها</small>
+        </button>
+        <button type="button" class="nav-item" data-page="profile">
+          <span>◉</span><small>پروفایل</small>
+        </button>
+      </nav>
+
+    </main>
+
+    <!-- Global Dialog -->
+    <div id="modalContainer"></div>
+
+    <!-- Toast -->
+    <div id="toastContainer"></div>
+
+  </div>
+
+  <!-- Application -->
+  <script type="module" src="js/app.js"></script>
+
 </body>
 </html>
