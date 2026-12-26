@@ -1,0 +1,307 @@
+
+/* =====================================
+   HAZARA JAT - HOME PAGE
+   File: css/home.css
+===================================== */
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 23px 19px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(215,173,85,.42);
+  border-radius: 22px;
+  background:
+    linear-gradient(90deg, rgba(8,10,14,.25), rgba(8,10,14,.94)),
+    radial-gradient(ellipse at 15% 100%, #6b5126 0%, transparent 48%),
+    linear-gradient(145deg, #263044, #111722 60%, #080a0e);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
+}
+
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 110px;
+  left: -20px;
+  bottom: -35px;
+  background: linear-gradient(145deg, #a68a54, #242b37);
+  clip-path: polygon(0 100%, 35% 15%, 53% 55%, 70% 5%, 100% 100%);
+  opacity: .24;
+}
+
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 35%, rgba(215,173,85,.08));
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 75%;
+}
+
+.welcome-content > span {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.welcome-content h2 {
+  color: var(--gold-light);
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.welcome-content p {
+  color: #c1c4cb;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.welcome-emblem {
+  position: relative;
+  z-index: 2;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+  font-size: 38px;
+  font-weight: 900;
+  background: radial-gradient(circle, #302718, #0d1119);
+  box-shadow:
+    0 0 0 5px rgba(215,173,85,.08),
+    0 0 24px rgba(215,173,85,.24);
+}
+
+/* STORIES */
+
+.stories-section {
+  margin-bottom: 25px;
+}
+
+.stories-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 4px 2px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  direction: rtl;
+}
+
+.stories-list::-webkit-scrollbar {
+  display: none;
+}
+
+.story-item {
+  flex: 0 0 68px;
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.story-ring {
+  width: 65px;
+  height: 65px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #ffe4a0,
+    #d7ad55,
+    #886024
+  );
+  box-shadow: 0 3px 13px rgba(215,173,85,.16);
+}
+
+.story-ring.seen {
+  background: #555b67;
+  box-shadow: none;
+}
+
+.story-avatar {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid #10141c;
+  background: linear-gradient(145deg, #283244, #121721);
+  color: var(--gold-light);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.story-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-item > span {
+  max-width: 70px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #c9ccd3;
+  font-size: 10px;
+}
+
+.story-item.add-story .story-ring {
+  background: linear-gradient(145deg, #333b4b, #151b27);
+  border: 1px dashed var(--gold);
+  box-shadow: none;
+}
+
+.story-item.add-story .story-avatar {
+  color: var(--gold);
+  font-size: 29px;
+}
+
+/* HOME COMPOSER */
+
+.post-composer {
+  padding: 14px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #171e2a, #0e121a);
+  box-shadow: 0 8px 22px rgba(0,0,0,.2);
+}
+
+.composer-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.composer-header button {
+  flex: 1;
+  min-height: 43px;
+  padding: 0 14px;
+  text-align: right;
+  border: 1px solid rgba(215,173,85,.15);
+  border-radius: 24px;
+  background: #0a0e15;
+  color: #969eac;
+  font-size: 12px;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: space-around;
+  gap: 7px;
+  padding-top: 13px;
+  margin-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.composer-actions button {
+  flex: 1;
+  padding: 7px 4px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.composer-actions button:active {
+  background: rgba(215,173,85,.1);
+  color: var(--gold-light);
+}
+
+/* FEED */
+
+.feed-section {
+  margin-bottom: 25px;
+}
+
+.feed-section > .section-heading {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* EMPTY FEED */
+
+.feed-empty {
+  padding: 35px 15px;
+  text-align: center;
+  border: 1px dashed rgba(215,173,85,.25);
+  border-radius: 17px;
+  background: rgba(18,23,34,.5);
+}
+
+.feed-empty-icon {
+  font-size: 34px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.feed-empty h3 {
+  color: var(--gold-light);
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.feed-empty p {
+  font-size: 11px;
+}
+
+/* HOME RESPONSIVE */
+
+@media (max-width: 480px) {
+  .welcome-banner {
+    min-height: 175px;
+    padding: 19px 15px;
+    border-radius: 19px;
+  }
+
+  .welcome-content {
+    max-width: 78%;
+  }
+
+  .welcome-content h2 {
+    font-size: 17px;
+  }
+
+  .welcome-emblem {
+    width: 57px;
+    height: 57px;
+    font-size: 31px;
+  }
+
+  .stories-list {
+    gap: 12px;
+  }
+
+  .story-item {
+    flex-basis: 63px;
+  }
+
+  .story-ring {
+    width: 61px;
+    height: 61px;
+  }
+}
